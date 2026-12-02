@@ -1,0 +1,11 @@
+[task_config]
+includes = ["../../extra/mise/rust-tasks.toml"]
+
+[tasks.build]
+hide = true
+run = "cargo build --release"
+
+[tasks.fresh]
+description = "Force downloads a fresh jmdict file"
+depends = ["build"]
+run = '../../target/release/yomikiri-dictionary-generator download --outdir="../../generated/jmdict" --new --force'

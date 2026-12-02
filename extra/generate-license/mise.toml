@@ -1,0 +1,30 @@
+[tasks.check]
+description = "Check files"
+dir = "{{config_root}}/rust"
+run = "cargo check"
+
+[tasks.lint]
+description = "Lint files"
+run = [
+  "pnpm tsc --noemit",
+  "pnpm eslint .",
+  { task = "lint:rust" },
+]
+
+[tasks."lint:rust"]
+dir = "{{config_root}}/rust"
+run = "cargo clippy -- -D warnings"
+
+[tasks.test]
+run = "true"
+
+[tasks.format]
+alias = "fmt"
+run = [
+  "pnpm dprint fmt",
+  { task = "format:rust" },
+]
+
+[tasks."format:rust"]
+dir = "{{config_root}}/rust"
+run = "cargo fmt"

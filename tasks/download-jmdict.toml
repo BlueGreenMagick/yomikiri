@@ -1,0 +1,7 @@
+[download-jmdict]
+description = "Download JMDict files stored in Yomikiri github release"
+depends = ["//crates/yomikiri-dictionary-generator:build"]
+sources = ["target/release/yomikiri-dictionary-generator"]
+outputs = ["generated/jmdict"]
+cache = { enabled = true }
+run = 'target/release/yomikiri-dictionary-generator download --force --tag="{{vars.jmdict_tag}}" --outdir="generated/jmdict"'

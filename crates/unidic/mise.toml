@@ -1,0 +1,6 @@
+[task_config]
+includes = ["../../extra/mise/rust-tasks.toml"]
+
+[tasks.build]
+hide = true
+run = "cargo build --release"

@@ -11,6 +11,9 @@ permissions:
   attestations: write # attestations
   contents: write # gh-release
 
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
 jobs:
   release:
     runs-on: macos-14
@@ -49,33 +52,38 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install Task
-        uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2
+      - name: Install mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          version: 3.x
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2026.12.0
+          install: false
+          cache: false
 
-      - name: Install pnpm deps
-        run: pnpm install
+      # Other workspace packages are installed during build,
+      # as they depend on generated packages
+      - name: Install root pnpm deps
+        run: pnpm install --filter .
 
       - name: Get version
         id: version
-        run: echo "VERSION=$(task run --silent print-version)" >> "$GITHUB_OUTPUT"
+        run: echo "VERSION=$(mise run print-version)" >> "$GITHUB_OUTPUT"
 
       - name: Formatting
-        run: task check-format
+        run: mise run check-format
 
       - name: Install wasm-pack
         run: pnpm add -g wasm-pack
 
       - name: Build
-        run: task --verbose build:all RELEASE=1
+        run: mise run build:all
+        env:
+          RELEASE: 1
 
       - name: Lint
-        run: task --verbose lint
+        run: mise run lint
 
       - name: Test
-        run: task --verbose test
+        run: mise run test
 
       - name: Create Chrome Extension
         run: zip -r "../yomikiri_chrome_v${{steps.version.outputs.VERSION}}.zip" *

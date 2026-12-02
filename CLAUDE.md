@@ -38,9 +38,8 @@ Some crates and packages are used to generate files and artifacts that are bundl
 - `/safari`: iOS app written in Swift and SwiftUI. Contains Safari web extension and action extension.
 - `/android`: Android app written in Kotlin and Jetpack Compose.
 - `extra/resources`: Contains app icons, screenshots, and other resources that aren't used for building the app. Mostly used in README.md and other documentations.
-- `/extra/taskfile`: Taskfile that holds shared tasks and constants.
-  - `/extra/taskfile/Consts-Taskfile.yml`: Holds directory path constants that are used by multiple taskfiles. Especially all paths in `/generated`, which need to be included in the taskfile for crate/package that generates the files, and the taskfile that uses the files.
-  - `/extra/taskfile/Rust-Taskfile.yml`: Holds `format`, `check`, `lint`, `test`, `_rustup_install`, and `_void` task which are shared by all rust crate taskfiles. `_void` task is an empty task. `_rustup_install` executes `rustup target add {{.TARGET}}`.
+- `/tasks`: mise tasks that create cached artifacts in `/generated`. Each task is placed in its own file, as editing the file invalidates the task's cache. The files are included from root `mise.toml`.
+- `/extra/mise/rust-tasks.toml`: Holds `format`, `check`, `lint`, `test` tasks which are shared by all rust crates.
 - `extra/scripts`: Directory for scripts used in root project.
 - `/generated`: All generated artifacts are generated into this directory, where they are then used by other package/crate.
 
@@ -70,7 +69,7 @@ The build system follows this dependency order:
 
 #### Android
 
-1. `task build:android` runs `./android/gradlew build`, which runs `task prepare:android` at the step of build step
+1. `mise run build:android` runs `./android/gradlew build`, which runs `mise run prepare:android` at the step of build step
 1. `yomikiri-backend-uniffi` crate is built for android.
 1. `yomikiri-backend-uniffi` Kotlin bindings are generated using UniFFI
 1. `/main` is built for android
@@ -82,31 +81,31 @@ The build system follows this dependency order:
 ### Main Commands
 
 The below commands can be run in root, and in most project subdirectories.
-These commands are defined in the directory's `Taskfile.yml` file.
+These commands are defined in the directory's `mise.toml` file. The project uses mise monorepo setup, and each subproject has its own `mise.toml`.
 
-- `task format`: Format code
-- `task lint`: Lint
-- `task test`: Test code
-- `task check`: Check code
-- `task build`: Build
-- `task check-format` (Only in project root)
+- `mise run format`: Format code
+- `mise run lint`: Lint
+- `mise run test`: Test code
+- `mise run check`: Check code
+- `mise run build`: Build
+- `mise run check-format` (Only in project root)
 
-**Standard workflow**: Make changes → `task format` → `task lint` → `task test` → `task build`
+**Standard workflow**: Make changes → `mise run format` → `mise run lint` → `mise run test` → `mise run build`
 
 ### Build Commands (only at project root)
 
-- `task build:chrome`
-- `task build:firefox`
-- `task build:ios`
-- `task build:android`
-- `task build:all`
+- `mise run build:chrome`
+- `mise run build:firefox`
+- `mise run build:ios`
+- `mise run build:android`
+- `mise run build:all`
 
 ## Development Workflow
 
 ## Key Development Patterns
 
 - Shared types defined in `crates/yomikiri-backend/src`
-  - TypeScript bindings generated via `task backend:tsbinding`
+  - TypeScript bindings generated via `mise run generate-tsbinding`
   - Native mobile bindings generated via UniFFI
 - Memory optimization is critical for backend crate for iOS (web extension has a memory limit of 80MB)
 - Resources such as dictionary files and platform bindings are auto-generated into `/generated/`

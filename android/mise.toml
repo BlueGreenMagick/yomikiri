@@ -1,0 +1,33 @@
+# Copy over generated files to android project
+[tasks.prepare]
+run = '''
+set -e
+# Use clone-on-write copy if available
+if [ "$(uname)" = "Darwin" ]; then FLAG_CP="-c"; else FLAG_CP="--reflink=auto"; fi
+mkdir -p "./app/src/main/assets/main"
+cp -r $FLAG_CP "../main/build/android/" "./app/src/main/assets/main/"
+mkdir -p "./app/src/main/jniLibs"
+cp -r $FLAG_CP "../generated/backend-android-lib/" "./app/src/main/jniLibs/"
+mkdir -p "./app/src/main/java/com/yoonchae/yomikiri/backend"
+cp -r $FLAG_CP "../generated/backend-kotlin-bindings/" "./app/src/main/java/com/yoonchae/yomikiri/backend/"
+mkdir -p "./app/src/main/assets/dictionary"
+cp -r $FLAG_CP "../generated/dictionary-files/" "./app/src/main/assets/dictionary/"
+'''
+
+[tasks.build]
+run = "./gradlew build"
+
+[tasks.lint]
+run = "./gradlew lint"
+
+[tasks.check]
+run = "./gradlew check"
+
+[tasks.test]
+run = "./gradlew test"
+
+[tasks.format]
+run = "./gradlew format"
+
+[tasks.check-format]
+run = "./gradlew check-format"

@@ -48,6 +48,6 @@ else
 fi
 
 # Build yomikiri backend and web
-task build:ios $RELEASE_FLAG
+env $RELEASE_FLAG mise run build:ios
 
 ln -s "$TARGET_DIR/$AARCH/$TARGET/libyomikiri_backend_uniffi.a" "$LIB_FILE_PATH"

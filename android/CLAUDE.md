@@ -32,20 +32,20 @@ The app uses a hybrid architecture where:
 
 From the android directory:
 
-- `task prepare`: Copy generated files (Rust libs, Kotlin bindings, main UI, dictionary) into Android project
-- `task build`: Build the Android app (`./gradlew build`)
-- `task lint`: Run Android linting (`./gradlew lint`)
-- `task check`: Run checks (`./gradlew check`)
-- `task test`: Run unit tests (`./gradlew test`)
-- `task format`: Format code
+- `mise run prepare`: Copy generated files (Rust libs, Kotlin bindings, main UI, dictionary) into Android project
+- `mise run build`: Build the Android app (`./gradlew build`)
+- `mise run lint`: Run Android linting (`./gradlew lint`)
+- `mise run check`: Run checks (`./gradlew check`)
+- `mise run test`: Run unit tests (`./gradlew test`)
+- `mise run format`: Format code
 
 From project root:
-- `task build:android`: Full Android build including dependencies
-- `task prepare:android`: Prepare Android dependencies (called by Android gradle build)
+- `mise run build:android`: Full Android build including dependencies
+- `mise run prepare:android`: Prepare Android dependencies (called by Android gradle build)
 
 ## Build Process
 
-1. **Dependencies preparation**: `task prepare:android` generates:
+1. **Dependencies preparation**: `mise run prepare:android` generates:
    - Rust backend compiled for Android targets (`jniLibs/`)
    - UniFFI Kotlin bindings (`backend/uniffi/`)
    - Main Svelte UI built for Android (`assets/main/`)

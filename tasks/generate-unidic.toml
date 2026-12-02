@@ -1,0 +1,11 @@
+[generate-unidic]
+description = "Download UniDic if it does not exist, then transform and build UniDic files"
+depends = ["//crates/unidic:build", "generate-dictionary"]
+sources = [
+  "target/release/yomikiri-unidic",
+  "generated/dictionary-files/**/*",
+  "!**/.*",
+]
+outputs = ["generated/unidic-transformed", "generated/unidic-output"]
+cache = { enabled = true }
+run = 'target/release/yomikiri-unidic --clean --unidic-dir="generated/unidic-original" --transform-dir="generated/unidic-transformed" --output-dir="generated/unidic-output" --resource-dir="generated/dictionary-files"'

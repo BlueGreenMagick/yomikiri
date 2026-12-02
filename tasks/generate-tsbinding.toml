@@ -1,0 +1,21 @@
+[generate-tsbinding]
+description = "Generate Typescript bindings for rust types"
+depends = ["//crates/yomikiri-backend:build:schemars"]
+sources = [
+  "target/debug/schemars",
+  "crates/yomikiri-backend/bin/bindings-package.json",
+  "pnpm-lock.yaml",
+]
+outputs = [
+  "generated/backend-bindings/generated.schema.json",
+  "generated/backend-bindings/generated.d.ts",
+  "generated/backend-bindings/package.json",
+]
+cache = { enabled = true }
+run = [
+  'target/debug/schemars "generated/backend-bindings/generated.schema.json"',
+  # --use-stderr outputs all outputs by pnpm to stderr, which is printed to terminal instead of being written to file
+  'cat "generated/backend-bindings/generated.schema.json" | pnpm --use-stderr exec json2ts --additionalProperties=false > "generated/backend-bindings/generated.d.ts"',
+  # Must come after schemars as the dest folder must be generated first
+  'cp -f "crates/yomikiri-backend/bin/bindings-package.json" "generated/backend-bindings/package.json"',
+]

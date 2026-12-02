@@ -1,0 +1,10 @@
+[task_config]
+includes = ["../../extra/mise/rust-tasks.toml"]
+
+[tasks."build:schemars"]
+hide = true
+run = "cargo build --bin schemars"
+
+[tasks.clean]
+description = "Remove build artifacts created by tasks."
+run = 'rm -rf "../../generated/backend-bindings"'

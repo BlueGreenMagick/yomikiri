@@ -8,9 +8,6 @@
 .DS_Store
 Thumbs.db
 
-# Taskfile
-.task/
-
 # AI Tools
 .claude/*.local.*
 

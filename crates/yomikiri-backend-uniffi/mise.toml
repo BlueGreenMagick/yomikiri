@@ -1,0 +1,90 @@
+[task_config]
+includes = ["../../extra/mise/rust-tasks.toml"]
+
+[tasks."build:ios"]
+run = [
+  { task = "generate:uniffi:swift" },
+  'mkdir -p "../../safari/YomikiriTokenizer/rust"',
+  'cp -r ./swift/* "../../safari/YomikiriTokenizer/rust/"',
+  'for t in aarch64-apple-ios aarch64-apple-ios-sim; do rustup target list --installed | grep -qx "$t" || rustup target add "$t"; done',
+  'cargo build --lib ${RELEASE:+--release} --target aarch64-apple-ios --target aarch64-apple-ios-sim',
+  { task = "tsbinding" },
+]
+
+[tasks."build:android"]
+run = [
+  { task = "generate:uniffi:kotlin" },
+  'for t in aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android; do rustup target list --installed | grep -qx "$t" || rustup target add "$t"; done',
+  'cargo ndk -o "../../generated/backend-android-lib" --manifest-path ./Cargo.toml --target aarch64-linux-android --target armv7-linux-androideabi --target i686-linux-android --target x86_64-linux-android build ${RELEASE:+--release}',
+]
+
+# Rust lib build skip is delegated to cargo
+[tasks."build:lib"]
+hide = true
+run = [
+  'cargo build --lib ${RELEASE:+--release}',
+  { task = "tsbinding" },
+]
+
+[tasks."generate:uniffi:swift"]
+hide = true
+depends = ["build:lib"]
+sources = [
+  "../../target/debug/libyomikiri_backend_uniffi.*",
+  "../../target/release/libyomikiri_backend_uniffi.*",
+  "Cargo.toml",
+  "uniffi.toml",
+]
+outputs = ["swift/**"]
+# Lib may be .so on linux and .dylib on macos
+run = '''
+seg=debug; [ -n "${RELEASE:-}" ] && seg=release
+lib="../../target/$seg/libyomikiri_backend_uniffi.dylib"; [ -f "$lib" ] || lib="../../target/$seg/libyomikiri_backend_uniffi.so"
+cargo run --features "uniffi/cli uniffi-bindgen" --bin uniffi-bindgen generate --language swift --library "$lib" --out-dir "./swift"
+'''
+
+[tasks."generate:uniffi:kotlin"]
+hide = true
+depends = ["build:lib"]
+sources = [
+  "../../target/debug/libyomikiri_backend_uniffi.*",
+  "../../target/release/libyomikiri_backend_uniffi.*",
+  "Cargo.toml",
+  "uniffi.toml",
+]
+outputs = ["../../generated/backend-kotlin-bindings/**"]
+# Lib may be .so on linux and .dylib on macos
+run = '''
+seg=debug; [ -n "${RELEASE:-}" ] && seg=release
+lib="../../target/$seg/libyomikiri_backend_uniffi.dylib"; [ -f "$lib" ] || lib="../../target/$seg/libyomikiri_backend_uniffi.so"
+cargo run --features "uniffi/cli uniffi-bindgen" --bin uniffi-bindgen generate --language kotlin --library "$lib" --out-dir "../../generated/backend-kotlin-bindings"
+'''
+
+[tasks.clean]
+run = 'rm -rf "./swift" "../../safari/YomikiriTokenizer/rust" "../../generated/backend-kotlin-bindings" "../../generated/backend-android-lib" "../../generated/backend-uniffi-bindings-ts"'
+
+[tasks.tsbinding]
+description = "Generate Typescript bindings for rust types"
+depends = ["build:schemars"]
+sources = [
+  "../../target/debug/uniffi-schemars",
+  "./schemars/uniffi-bindings-package.json",
+  "../../pnpm-lock.yaml",
+]
+outputs = [
+  "../../generated/backend-uniffi-bindings-ts/generated.schema.json",
+  "../../generated/backend-uniffi-bindings-ts/generated.d.ts",
+  "../../generated/backend-uniffi-bindings-ts/package.json",
+]
+run = [
+  '../../target/debug/uniffi-schemars "../../generated/backend-uniffi-bindings-ts/generated.schema.json"',
+  # --use-stderr outputs all outputs by pnpm to stderr, which is printed to terminal instead of being written to file
+  # we use piping because json2ts is executed on workspace root
+  'cat "../../generated/backend-uniffi-bindings-ts/generated.schema.json" | pnpm --use-stderr exec json2ts --additionalProperties=false > "../../generated/backend-uniffi-bindings-ts/generated.d.ts"',
+  # Must come after uniffi-schemars as the dest folder must be generated first
+  'cp -f "./schemars/uniffi-bindings-package.json" "../../generated/backend-uniffi-bindings-ts/package.json"',
+]
+
+[tasks."build:schemars"]
+hide = true
+run = "cargo build --bin uniffi-schemars"

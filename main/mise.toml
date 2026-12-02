@@ -1,0 +1,81 @@
+[tasks."build:platform"]
+hide = true
+usage = '''
+arg "<platform>" {
+  choices "firefox" "chrome" "ios" "iosapp" "android"
+}
+flag "--watch"
+'''
+run = 'NODE_ENV={% if get_env(name="RELEASE", default="") %}production{% else %}development{% endif %} TARGET_PLATFORM={{usage.platform}} WATCH={% if usage.watch %}1{% endif %} pnpm tsx esbuild.config.ts'
+
+[tasks."build:firefox"]
+description = "Build for firefox"
+run = [{ task = "build:platform", args = ["firefox"] }]
+
+[tasks."build:chrome"]
+description = "Build for Chrome"
+run = [{ task = "build:platform", args = ["chrome"] }]
+
+[tasks."build:ios"]
+description = "Build for ios"
+run = [{ task = "build:platform", args = ["ios"] }]
+
+[tasks."build:iosapp"]
+description = "Build for iosapp"
+run = [{ task = "build:platform", args = ["iosapp"] }]
+
+[tasks."build:android"]
+description = "Build for android"
+run = [{ task = "build:platform", args = ["android"] }]
+
+[tasks."dev:chrome"]
+alias = "dev"
+description = "Dev build for Chrome"
+run = [{ task = "build:platform", args = ["chrome", "--watch"] }]
+
+[tasks."dev:firefox"]
+description = "Dev build for firefox"
+run = [{ task = "build:platform", args = ["firefox", "--watch"] }]
+
+[tasks."dev:ios"]
+description = "Dev build for ios"
+run = [{ task = "build:platform", args = ["ios", "--watch"] }]
+
+[tasks."dev:iosapp"]
+description = "Dev build for iosapp"
+run = [{ task = "build:platform", args = ["iosapp", "--watch"] }]
+
+[tasks."dev:android"]
+description = "Dev build for android"
+run = [{ task = "build:platform", args = ["android", "--watch"] }]
+
+[tasks.test]
+description = "Test"
+run = "pnpm vitest run"
+
+[tasks.update-test-data]
+run = "UPDATE=1 pnpm vitest --run ankiBuilder"
+
+[tasks.update-test-snapshot]
+description = "Update test snapshot"
+run = "pnpm vitest run -u"
+
+[tasks.check]
+run = [
+  { task = "check:ts" },
+  { task = "check:svelte" },
+]
+
+[tasks."check:ts"]
+run = "pnpm tsc --noemit"
+
+[tasks."check:svelte"]
+run = 'pnpm svelte-check --compiler-warnings "a11y-no-static-element-interactions:ignore"'
+
+[tasks.lint]
+# package root's eslint version may differ from this package's
+run = 'pnpm -w eslint "$PWD"'
+
+[tasks.format]
+alias = "fmt"
+run = "pnpm dprint fmt"

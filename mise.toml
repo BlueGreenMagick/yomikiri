@@ -1,0 +1,203 @@
+# Optional environment variables:
+# - `RELEASE=1`: Sets task to be run for release
+monorepo_root = true
+
+[monorepo]
+# All subprojects should have 'check', 'lint', 'test' tasks
+config_roots = [
+  "main",
+  "android",
+  "extra/generate-license",
+  "crates/*",
+]
+
+[settings]
+# Required for task artifact cache
+experimental = true
+
+[task_config]
+# Tasks that create cached artifacts are placed in their own file,
+# as editing a task's config file invalidates its cache.
+includes = ["tasks/*.toml"]
+
+[vars]
+# Github release tag of JMDict files in Yomikiri repo
+jmdict_tag = "jmdict-2025-01-04"
+
+[tasks.print-version]
+description = "Print version in root package.json"
+quiet = true
+run = "pnpm tsx './extra/scripts/print-version.ts'"
+
+[tasks.check]
+description = "Check files"
+run = [
+  { task = "//main:check" },
+  { task = "//crates/japanese-utils:check" },
+  { task = "//crates/jmdict:check" },
+  { task = "//crates/unidic:check" },
+  { task = "//crates/unidic-types:check" },
+  { task = "//crates/yomikiri-backend:check" },
+  { task = "//crates/yomikiri-backend-wasm:check" },
+  { task = "//crates/yomikiri-backend-uniffi:check" },
+  { task = "//crates/yomikiri-dictionary:check" },
+  { task = "//crates/yomikiri-dictionary-generator:check" },
+  { task = "//extra/generate-license:check" },
+  { task = "//android:check" },
+]
+
+[tasks.lint]
+description = "Lint files"
+run = [
+  { task = "//main:lint" },
+  { task = "//crates/japanese-utils:lint" },
+  { task = "//crates/jmdict:lint" },
+  { task = "//crates/unidic:lint" },
+  { task = "//crates/unidic-types:lint" },
+  { task = "//crates/yomikiri-backend:lint" },
+  { task = "//crates/yomikiri-backend-wasm:lint" },
+  { task = "//crates/yomikiri-backend-uniffi:lint" },
+  { task = "//crates/yomikiri-dictionary:lint" },
+  { task = "//crates/yomikiri-dictionary-generator:lint" },
+  { task = "//extra/generate-license:lint" },
+  { task = "//android:lint" },
+]
+
+[tasks.test]
+description = "Test files"
+run = [
+  { task = "//main:test" },
+  { task = "//crates/japanese-utils:test" },
+  { task = "//crates/jmdict:test" },
+  { task = "//crates/unidic:test" },
+  { task = "//crates/unidic-types:test" },
+  { task = "//crates/yomikiri-backend:test" },
+  { task = "//crates/yomikiri-backend-wasm:test" },
+  { task = "//crates/yomikiri-backend-uniffi:test" },
+  { task = "//crates/yomikiri-dictionary:test" },
+  { task = "//crates/yomikiri-dictionary-generator:test" },
+  { task = "//extra/generate-license:test" },
+  { task = "//android:test" },
+]
+
+[tasks.format]
+alias = "fmt"
+description = "Format all files"
+depends = ["format:dprint", "format:rust", "//android:format"]
+
+[tasks."format:dprint"]
+alias = "fmt:dprint"
+description = "Format files using dprint"
+run = "pnpm dprint fmt"
+
+[tasks."format:rust"]
+alias = "fmt:rust"
+description = "Format files using Cargo (Rust)"
+run = "cargo fmt"
+
+[tasks."check-format:dprint"]
+alias = "check-fmt:dprint"
+run = "pnpm dprint check"
+
+[tasks."check-format:rust"]
+alias = "check-fmt:rust"
+run = "cargo fmt --check"
+
+[tasks.check-format]
+alias = "check-fmt"
+description = "Check if files are formatted"
+depends = ["check-format:dprint", "check-format:rust", "//android:check-format"]
+
+[tasks."build:all"]
+run = [
+  { task = "build:chrome" },
+  { task = "build:firefox" },
+  { task = "build:ios" },
+  { task = "build:android" },
+]
+
+[tasks."build:extensions"]
+description = "Build Chrome and Firefox web extensions"
+run = [
+  { task = "build:chrome" },
+  { task = "build:firefox" },
+]
+
+[tasks."build:chrome"]
+description = "Build Chrome web extension"
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-wasm:generate" },
+  { task = "//main:build:chrome" },
+]
+
+[tasks."build:firefox"]
+description = "Build Firefox web extension"
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-wasm:generate" },
+  { task = "//main:build:chrome" },
+]
+
+# Called from XCode build script
+[tasks."build:ios"]
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-uniffi:build:ios" },
+  { task = "//main:build:ios" },
+  { task = "//main:build:iosapp" },
+]
+
+[tasks."build:android"]
+run = [
+  { task = "//android:build" },
+]
+
+# Called from Android Studio gradle script
+[tasks."prepare:android"]
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-uniffi:build:android" },
+  { task = "//main:build:android" },
+  { task = "//android:prepare" },
+]
+
+[tasks."dev:chrome"]
+alias = "dev"
+description = "Dev build for Chrome"
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-wasm:generate" },
+  { task = "//main:dev:chrome" },
+]
+
+[tasks."dev:firefox"]
+description = "Dev build for Firefox"
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-wasm:generate" },
+  { task = "//main:dev:firefox" },
+]
+
+[tasks."dev:ios"]
+run = [
+  { task = "build:shared" },
+  { task = "//crates/yomikiri-backend-uniffi:build:ios" },
+  { task = "//main:dev:ios" },
+  { task = "//main:dev:iosapp" },
+]
+
+[tasks."build:shared"]
+hide = true
+run = [
+  # Workspace packages in `generated/` must exist before installing all packages.
+  # Install root package only, which has tools to generate them.
+  "pnpm install --filter .",
+  { task = "generate-tsbinding" },
+  { task = "//crates/yomikiri-backend-uniffi:tsbinding" },
+  { task = "//crates/yomikiri-backend-wasm:generate" },
+  "pnpm install",
+  { task = "generate-dictionary" },
+  { task = "generate-unidic" },
+  { task = "generate-license" },
+]

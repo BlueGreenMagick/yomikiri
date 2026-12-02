@@ -1,0 +1,20 @@
+# Shared tasks for rust crates
+#
+# [task_config]
+# includes = ["../../extra/mise/rust-tasks.toml"]
+
+[format]
+description = "Format files"
+run = ["cargo fmt", "pnpm dprint fmt"]
+
+[check]
+description = "Check files"
+run = "cargo check"
+
+[lint]
+description = "Lint files"
+run = "cargo clippy -- -D warnings"
+
+[test]
+description = "Run tests"
+run = "cargo test"

@@ -1,0 +1,36 @@
+[task_config]
+includes = ["../../extra/mise/rust-tasks.toml"]
+
+[tasks.generate]
+description = "Build wasm backend"
+depends = [
+  "{% if get_env(name='RELEASE', default='') %}build:release{% else %}build:dev{% endif %}",
+]
+
+[tasks.clean]
+description = "Remove build artifacts created by tasks."
+run = 'rm -rf "../../generated/yomikiri-backend-wasm"'
+
+[tasks."build:release"]
+hide = true
+run = [
+  'rm -rf "../../generated/yomikiri-backend-wasm"',
+  'wasm-pack build -d "../../generated/yomikiri-backend-wasm" --scope yomikiri --target web',
+]
+
+[tasks."build:dev"]
+hide = true
+depends = ["build:dev:cargo"]
+sources = [
+  "../../target/wasm32-unknown-unknown/debug/libyomikiri_backend_wasm.rlib",
+  "../../target/wasm32-unknown-unknown/debug/libyomikiri_backend_wasm.d",
+]
+outputs = ["../../generated/yomikiri-backend-wasm/**", "!**/.*"]
+run = 'wasm-pack build --dev -d "../../generated/yomikiri-backend-wasm" --scope yomikiri --target web'
+
+[tasks."build:dev:cargo"]
+hide = true
+run = [
+  "rustup target list --installed | grep -qx wasm32-unknown-unknown || rustup target add wasm32-unknown-unknown",
+  "cargo build --target wasm32-unknown-unknown",
+]

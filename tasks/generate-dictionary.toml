@@ -1,0 +1,11 @@
+[generate-dictionary]
+description = "Generate dictionary file from JMDict files"
+depends = ["//crates/yomikiri-dictionary-generator:build", "download-jmdict"]
+sources = [
+  "target/release/yomikiri-dictionary-generator",
+  "generated/jmdict/**/*",
+  "!**/.*",
+]
+outputs = ["generated/dictionary-files/english.yomikiridict"]
+cache = { enabled = true }
+run = 'target/release/yomikiri-dictionary-generator generate --rawdir="generated/jmdict" --out="generated/dictionary-files/english.yomikiridict"'

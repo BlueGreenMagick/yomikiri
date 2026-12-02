@@ -9,6 +9,9 @@ on:
 
 env:
   DPRINT_CACHE_DIR: ${{ github.workspace }}/.dprint
+  MISE_TASK_CACHE_DIR: ${{ github.workspace }}/.mise-task-cache
+  MISE_TASK_CACHE_MAX_SIZE: 1GiB
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
 jobs:
   test:
@@ -39,21 +42,24 @@ jobs:
       - name: Install cargo binstall
         uses: cargo-bins/cargo-binstall@c5b9ad0629490ed87096ffcb99f215ef349b9cdb
       
-      - name: Install Task
-        uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2
+      - name: Install mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          version: 3.x
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          version: 2026.12.0
+          install: false
+          cache: false
       
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install pnpm deps
-        run: pnpm install
+      # Other workspace packages are installed during build,
+      # as they depend on generated packages
+      - name: Install root pnpm deps
+        run: pnpm install --filter .
 
       - name: Get version
         id: version
-        run: echo "VERSION=$(task --silent print-version)" >> "$GITHUB_OUTPUT"
+        run: echo "VERSION=$(mise run print-version)" >> "$GITHUB_OUTPUT"
 
       - name: Hash root Cargo.toml and Cargo.lock
         id: cargo-hash
@@ -62,17 +68,14 @@ jobs:
       - name: Cache cargo dependencies
         uses: Swatinem/rust-cache@9d47c6ad4b02e050fd481d890b2ea34778fd09d6 # v2.7.8
 
-      - name: Cache Task Checksums
+      # Cache entries are immutable. Save a new entry every run, and restore the latest one.
+      - name: Cache mise task artifacts
         uses: actions/cache@v4
         with:
-          path: .task/
-          key: ${{runner.os}}-task-checksum
-      
-      - name: Cache generated directory
-        uses: actions/cache@v4
-        with:
-          path: generated/
-          key: ${{runner.os}}-generated-dir
+          path: ${{ env.MISE_TASK_CACHE_DIR }}
+          key: ${{ runner.os }}-mise-task-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-mise-task-
 
       - name: Cache dprint
         uses: actions/cache@v4
@@ -82,14 +85,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-dprint-
 
-      - name: Cache generated/
-        uses: actions/cache@v4
-        with:
-          path: generated/
-          key: generated
-
       - name: Formatting
-        run: task --verbose check-format
+        run: mise run check-format
 
       - name: Install Cargo ndk
         run: cargo binstall cargo-ndk --no-confirm --force
@@ -100,10 +97,10 @@ jobs:
         run: pnpm add -g wasm-pack
 
       - name: Build
-        run: task --verbose build:all
+        run: mise run build:all
 
       - name: Lint
-        run: task --verbose lint
+        run: mise run lint
 
       - name: Test
-        run: task --verbose test
+        run: mise run test

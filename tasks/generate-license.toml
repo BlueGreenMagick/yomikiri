@@ -1,0 +1,9 @@
+[generate-license]
+description = "Generate licenses text"
+sources = ["pnpm-lock.yaml", "Cargo.toml"]
+outputs = ["generated/license/THIRD_PARTY.txt"]
+cache = { enabled = true }
+run = [
+  'mkdir -p "generated/license"',
+  'cd extra/generate-license && pnpm tsx index.ts > "../../generated/license/THIRD_PARTY.txt"',
+]
