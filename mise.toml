@@ -14,6 +14,16 @@ config_roots = [
 [settings]
 # Required for task artifact cache
 experimental = true
+# Rust version is read from `rust-toolchain.toml`,
+# and pnpm version from `packageManager` in `package.json`.
+idiomatic_version_file_enable_tools = ["rust", "pnpm"]
+cargo.binstall = true
+
+[tools]
+node = "20.20.2"
+cargo-binstall = "1.29.0"
+"cargo:wasm-pack" = "0.15.1"
+"cargo:cargo-ndk" = "4.1.2"
 
 [task_config]
 # Tasks that create cached artifacts are placed in their own file,

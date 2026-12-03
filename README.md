@@ -32,7 +32,12 @@ Yomikiri is available for Chrome, Firefox, and iOS.
 
 Please note that we do not support building the project on Windows. You may want to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to build the project. The build system has only been tested on MacOS 14 (ARM) however, and may not quite work on Linux.
 
-[NodeJS](https://nodejs.org/en/download), [pnpm](https://pnpm.io/installation), [Rust & cargo](https://www.rust-lang.org/tools/install), [wasm-pack](https://rustwasm.github.io/wasm-pack/installer/), [mise](https://mise.jdx.dev/getting-started.html) must be installed.
+[mise](https://mise.jdx.dev/getting-started.html) must be installed. Then install the other tools (NodeJS, pnpm, Rust toolchain, wasm-pack, cargo-ndk) with mise:
+
+```sh
+mise trust
+mise install
+```
 
 To build for all targets, run the following commands. If you only need to build for desktop browser extension, go to later section instead.
 
@@ -70,10 +75,4 @@ Building automatically builds rust crates and bundles web files in `./main`.
 
 ### Android
 
-To build for Android, you need to install [cargo-ndk](https://github.com/bbqsrc/cargo-ndk#installation) first:
-
-```sh
-cargo install cargo-ndk
-```
-
-Then open the Android project in Android Studio and run the build. This automatically builds rust crates and bundles necessary web files.
+Open the Android project in Android Studio and run the build. This automatically builds rust crates and bundles necessary web files.
