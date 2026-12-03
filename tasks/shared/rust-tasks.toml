@@ -1,7 +1,7 @@
 # Shared tasks for rust crates
 #
 # [task_config]
-# includes = ["../../extra/mise/rust-tasks.toml"]
+# includes = ["../../tasks/shared/rust-tasks.toml"]
 
 [format]
 description = "Format files"

@@ -38,8 +38,7 @@ Some crates and packages are used to generate files and artifacts that are bundl
 - `/safari`: iOS app written in Swift and SwiftUI. Contains Safari web extension and action extension.
 - `/android`: Android app written in Kotlin and Jetpack Compose.
 - `extra/resources`: Contains app icons, screenshots, and other resources that aren't used for building the app. Mostly used in README.md and other documentations.
-- `/tasks`: mise tasks that create cached artifacts in `/generated`. Each task is placed in its own file, as editing the file invalidates the task's cache. The files are included from root `mise.toml`.
-- `/extra/mise/rust-tasks.toml`: Holds `format`, `check`, `lint`, `test` tasks which are shared by all rust crates.
+- `/tasks`: mise task files included by `mise.toml` files. Cached tasks each have their own file, as editing the file invalidates the cache. Files shared by multiple subprojects are in `shared/`.
 - `extra/scripts`: Directory for scripts used in root project.
 - `/generated`: All generated artifacts are generated into this directory, where they are then used by other package/crate.
 

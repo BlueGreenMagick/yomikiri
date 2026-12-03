@@ -1,5 +1,5 @@
 [task_config]
-includes = ["../../extra/mise/rust-tasks.toml"]
+includes = ["../../tasks/shared/rust-tasks.toml"]
 
 [tasks."build:ios"]
 run = [
