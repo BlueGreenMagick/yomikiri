@@ -76,3 +76,6 @@ Building automatically builds rust crates and bundles web files in `./main`.
 ### Android
 
 Open the Android project in Android Studio and run the build. This automatically builds rust crates and bundles necessary web files.
+
+You may need to install the Android NDK from Android Studio first: 
+Settings > Languages & Frameworks > Android SDK > SDK Tools, then select 'NDK (Side by side)'
