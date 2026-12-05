@@ -32,7 +32,7 @@ Yomikiri is available for Chrome, Firefox, and iOS.
 
 Please note that we do not support building the project on Windows. You may want to use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to build the project. The build system has only been tested on MacOS 14 (ARM) however, and may not quite work on Linux.
 
-[mise](https://mise.jdx.dev/getting-started.html) must be installed. Then install the other tools (NodeJS, pnpm, Rust toolchain, wasm-pack, cargo-ndk) with mise:
+[mise](https://mise.jdx.dev/getting-started.html) must be installed. Run below command to use mise and install platform-agnostic tools.
 
 ```sh
 mise trust

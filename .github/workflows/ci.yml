@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - 'main'
+      - "main"
   pull_request:
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ jobs:
   test:
     runs-on: macos-14
     timeout-minutes: 45
-    name: 'Lint, Test, Build web extension'
+    name: "Lint, Test, Build web extension"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,10 +28,14 @@ jobs:
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: 2026.12.0
+          # Runs `mise install --monorepo`
           install: true
           cache: true
+          # Default key only hashes root config. Include tools of android subproject.
+          cache_key: "{{default}}-{{env.ANDROID_MISE_HASH}}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANDROID_MISE_HASH: ${{ hashFiles('android/mise.toml') }}
 
       - name: Get pnpm store directory
         id: pnpm-store
