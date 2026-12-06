@@ -4,3 +4,4 @@
 /src/main/assets/dictionary/
 /src/main/jniLibs/
 /src/main/java/com/yoonchae/yomikiri/backend/
+.kotlin/
