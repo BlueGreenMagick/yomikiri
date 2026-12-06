@@ -1,5 +1,5 @@
 [toolchain]
-channel = "1.85.0"
+channel = "1.100.1"
 components = ["clippy", "rustfmt"]
 # iOS and Android targets are added on demand by their build tasks.
 targets = ["wasm32-unknown-unknown"]
