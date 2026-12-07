@@ -100,6 +100,6 @@ const config2: StoredConfigurationVersion2 = {
 };
 
 test("migrate StoredConfigurationV1(config_version=2) to StoredConfigurationV2", () => {
-  const { config } = migrateV1({ config: config2 });
-  expect(config).toMatchSnapshot();
+  const { config } = migrateV1({ config: JSON.stringify(config2) });
+  expect(JSON.parse(config)).toMatchSnapshot();
 });

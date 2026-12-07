@@ -16,7 +16,7 @@ import type { StoredConfigurationV2 } from "./types/typesV2";
 export type MigrateV1Props = UserMigrateV1State;
 
 export function migrateV1({ config: jsonConfig }: MigrateV1Props): UserMigrateV1Data {
-  const oldConfig = JSON.stringify(jsonConfig) as StoredConfigurationV1;
+  const oldConfig = JSON.parse(jsonConfig ?? "{}") as StoredConfigurationV1;
   const newConfig = migrateConfig(oldConfig);
   const newJsonConfig = JSON.stringify(newConfig);
   return { config: newJsonConfig };
