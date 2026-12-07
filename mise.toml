@@ -203,11 +203,11 @@ run = [
   # Workspace packages in `generated/` must exist before installing all packages.
   # Install root package only, which has tools to generate them.
   "pnpm install --filter .",
+  { task = "generate-dictionary" },
+  { task = "generate-unidic" },
   { task = "generate-tsbinding" },
   { task = "//crates/yomikiri-backend-uniffi:tsbinding" },
   { task = "//crates/yomikiri-backend-wasm:generate" },
   "pnpm install",
-  { task = "generate-dictionary" },
-  { task = "generate-unidic" },
   { task = "generate-license" },
 ]
