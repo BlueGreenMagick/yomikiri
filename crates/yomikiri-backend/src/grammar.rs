@@ -1,5 +1,3 @@
-use std::borrow::Cow;
-
 use japanese_utils::{GoDan, GoDanEnding};
 use yomikiri_unidic_types::{UnidicConjugationForm, UnidicParticlePos2, UnidicPos};
 
@@ -21,7 +19,7 @@ pub struct GrammarDetector<'a> {
     global_tokens: &'a [Token],
     global_idx: usize,
     // tokens in current token
-    group: Cow<'a, Vec<Token>>,
+    group: &'a [Token],
     idx: usize,
 }
 
@@ -29,9 +27,9 @@ impl<'a> GrammarDetector<'a> {
     pub(crate) fn new(tokens: &'a [Token], idx: usize) -> Self {
         let curr = &tokens[idx];
         let group = if curr.children.is_empty() {
-            Cow::Owned(vec![curr.clone()])
+            std::slice::from_ref(curr)
         } else {
-            Cow::Borrowed(&curr.children)
+            curr.children.as_slice()
         };
 
         Self {

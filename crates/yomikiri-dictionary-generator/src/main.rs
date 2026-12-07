@@ -100,11 +100,11 @@ fn run_download(opts: &DownloadOpts) -> Result<()> {
         let output_path = output_dir.join(meta.out_filename);
         if output_path.try_exists()? {
             if !opts.force {
-                println!("Skipped: '{}' already exists.", &meta.out_filename);
+                println!("Skipped: '{}' already exists.", meta.out_filename);
                 continue;
             } else {
                 fs::remove_file(&output_path)?;
-                println!("Deleted file '{}'", &meta.out_filename);
+                println!("Deleted file '{}'", meta.out_filename);
             }
         }
         if opts.mode.new {
@@ -113,11 +113,11 @@ fn run_download(opts: &DownloadOpts) -> Result<()> {
             let tag = opts.mode.tag.as_deref().unwrap_or(GH_DICT_TAG);
             let url = format!(
                 "https://github.com/BlueGreenMagick/yomikiri/releases/download/{}/{}",
-                tag, &meta.source_filename
+                tag, meta.source_filename
             );
             download_dict(&url, &output_path)?;
         }
-        println!("Downloaded file '{}'", &meta.out_filename);
+        println!("Downloaded file '{}'", meta.out_filename);
     }
     Ok(())
 }
