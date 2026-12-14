@@ -109,6 +109,8 @@ These commands are defined in the directory's `mise.toml` file. The project uses
 - Memory optimization is critical for backend crate for iOS (web extension has a memory limit of 80MB)
 - Resources such as dictionary files and platform bindings are auto-generated into `/generated/`
   - Don't edit the generated files directly.
+- Prefer failing fast and visibly when an unexpected error occurs. Do not silently recover in ways that may surprise the user or result in data loss.
+
 
 ### Rust
 
