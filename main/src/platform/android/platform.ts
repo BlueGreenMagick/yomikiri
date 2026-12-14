@@ -1,7 +1,6 @@
 import { migrateConfigObject } from "@/features/compat";
-import type { StoredConfigurationV1 } from "@/features/compat/types/typesV1";
+import type { StoredCompatConfiguration } from "@/features/compat";
 import type { StoredConfig } from "@/features/config";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
 import { getTranslation } from "../shared/translate";
 import type { IPlatform, TranslateResult, TTSRequest, TTSVoice, VersionInfo } from "../types";
 import { invokeApp, sendMessage } from "./messaging";
@@ -9,22 +8,22 @@ import { invokeApp, sendMessage } from "./messaging";
 export class AndroidPlatform implements IPlatform {
   readonly type = "android";
 
-  async getConfig(): Promise<StoredConfigurationV1> {
+  async getConfig(): Promise<StoredCompatConfiguration> {
     const result = await invokeApp({ type: "GetConfig", args: null });
     if (result === null) {
       return {};
     } else {
-      return JSON.parse(result) as StoredConfigurationV1;
+      return JSON.parse(result) as StoredCompatConfiguration;
     }
   }
 
   /** TODO */
   subscribeConfig(_subscriber: (config: StoredConfig) => void): void {}
 
-  /** TODO */
   async migrateConfig(): Promise<StoredConfig> {
-    await Promise.resolve();
-    return migrateConfigObject({});
+    const migrated = migrateConfigObject(await this.getConfig());
+    await this.saveConfig(migrated);
+    return migrated;
   }
 
   async saveConfig(config: StoredConfig): Promise<void> {
@@ -56,13 +55,5 @@ export class AndroidPlatform implements IPlatform {
 
   openExternalLink(_url: string): void {
     throw new Error("Unimplemented");
-  }
-
-  async userMigrateStep(args: UserMigrateRequest): Promise<UserMigrateState> {
-    return await invokeApp({ type: "UserMigrateStep", args });
-  }
-
-  async finishMigration(): Promise<void> {
-    await sendMessage("finishMigration", null);
   }
 }

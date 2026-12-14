@@ -68,10 +68,6 @@ ExtensionMessageListener.init<IosExtensionMessage>()
     const ctx = await lazyCtx.get();
     return ctx.platform.japaneseTTSVoices();
   })
-  .on("IosPlatform.userMigrateStep", async (req) => {
-    const ctx = await lazyCtx.get();
-    return ctx.platform.userMigrateStep(req);
-  })
   .on("IosAnkiApi.addNote", async (req) => {
     const ctx = await lazyCtx.get();
     return ctx.anki.addNote(req);

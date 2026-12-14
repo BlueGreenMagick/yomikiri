@@ -1,44 +1,16 @@
-import { migrateConfigObject, type StoredConfigurationV1 } from "@/features/compat";
+import { migrateConfigObject, type StoredCompatConfiguration } from "@/features/compat";
 import { type StoredConfig } from "@/features/config";
 import { YomikiriError } from "@/features/error";
-import { LazyAsync } from "@/features/utils";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
+import { LazyAsync, log } from "@/features/utils";
 import { getTranslation } from "../shared/translate";
 import type { IPlatform, TranslateResult, TTSRequest, TTSVoice, VersionInfo } from "../types";
-import type { RawAnkiInfo } from "./anki";
-import { invokeApp, sendMessage } from "./messaging";
+import { sendMessage } from "./messaging";
 
 declare global {
   interface Window {
     iosConfigUpdated: () => Promise<void>;
   }
 }
-
-export interface MessageWebviewMap {
-  ankiIsInstalled: [null, boolean];
-  // returns false if anki is not installed
-  ankiInfo: [null, boolean];
-  // Can only be requested in anki template options page.
-  ankiInfoData: [null, RawAnkiInfo];
-  loadConfig: [null, StoredConfig];
-  saveConfig: [StoredConfig, void];
-  /**
-   * Returns true if migrated config is 'ok' to save.
-   * If config was already migrated elsewhere, returns false.
-   */
-  migrateConfig: [null, boolean];
-  versionInfo: [null, VersionInfo];
-  updateDict: [null, boolean];
-  ttsVoices: [null, TTSVoice[]];
-  openLink: [string, null];
-  tts: [TTSRequest, null];
-
-  // action extension
-  close: [null, void];
-}
-
-export type WebviewRequest<K extends keyof MessageWebviewMap> = MessageWebviewMap[K][0];
-export type WebviewResponse<K extends keyof MessageWebviewMap> = MessageWebviewMap[K][1];
 
 export class IosAppPlatform implements IPlatform {
   readonly type = "iosapp";
@@ -63,16 +35,15 @@ export class IosAppPlatform implements IPlatform {
     };
   }
 
-  async getConfig(): Promise<StoredConfigurationV1> {
-    const jsonConfig = await invokeApp({
-      type: "GetConfig",
-      args: null,
-    });
-    if (jsonConfig === null) {
+  async getConfig(): Promise<StoredCompatConfiguration> {
+    const config = await sendMessage("loadConfig", null);
+    if (typeof config !== "object") {
+      log("ERROR: Invalid configuration stored in app. Resetting.");
+      log(config);
+      console.error("Invalid configuration stored in app. Resetting.");
       return {};
-    } else {
-      return JSON.parse(jsonConfig) as StoredConfigurationV1;
     }
+    return config;
   }
 
   /** Does nothiing in iosapp */
@@ -81,7 +52,7 @@ export class IosAppPlatform implements IPlatform {
   }
 
   async saveConfig(config: StoredConfig) {
-    await invokeApp({ type: "SetConfig", args: JSON.stringify(config) });
+    await sendMessage("saveConfig", config);
 
     // trigger update for this execution context
     for (const subscriber of this._configSubscribers) {
@@ -133,13 +104,5 @@ export class IosAppPlatform implements IPlatform {
 
   closeWindow(): Promise<void> {
     return sendMessage("close", null);
-  }
-
-  async userMigrateStep(args: UserMigrateRequest): Promise<UserMigrateState> {
-    return await invokeApp({ type: "UserMigrateStep", args });
-  }
-
-  async finishMigration(): Promise<void> {
-    await sendMessage("finishMigration", null);
   }
 }

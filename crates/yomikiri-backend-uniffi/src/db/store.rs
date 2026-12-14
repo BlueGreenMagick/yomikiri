@@ -150,10 +150,6 @@ fn remove_store(db: &Connection, key: &str) -> Result<bool> {
 }
 
 // v1..
-// Stores the version used for user migration
-store_key!(user_migration_version, u16);
-
-// v1..
 store_key!(dict_schema_ver, u16);
 // v1..
 store_key!(jmdict_etag, String);
@@ -166,8 +162,4 @@ store_key!(saved_url, String);
 // last used android view
 store_key!(android_current_view, String);
 
-// v2..
 json_store_key!(web_config_v4);
-// v1..=v1
-// holds config of version 0 ~ 3, before SQLite db based migration.
-json_store_key!(web_config_v3);

@@ -2,7 +2,6 @@ package com.yoonchae.yomikiri
 
 import android.content.Context
 import android.util.Log
-import uniffi.yomikiri_backend_uniffi.MigrateFromV0Data
 import uniffi.yomikiri_backend_uniffi.RustDatabase
 import java.io.File
 
@@ -21,27 +20,9 @@ fun createRustDatabase(context: Context): RustDatabase {
     val dbVer = database.uniffiGetDbVersion()
 
     if (dbVer == 0u) {
-        migrateDatabaseFrom0(database, context)
+        database.uniffiDbMigrateFrom0()
     }
 
     Log.d(TAG, "Create database end")
     return database
-}
-
-private fun migrateDatabaseFrom0(
-    db: RustDatabase,
-    context: Context,
-) {
-    Log.d(TAG, "Migrate database v0 start")
-
-    val data =
-        MigrateFromV0Data(
-            webConfig = null,
-            jmdictEtag = null,
-            jmnedictEtag = null,
-            dictSchemaVer = null,
-        )
-
-    db.uniffiDbMigrateFrom0(data)
-    Log.d(TAG, "Migrate database v0 end")
 }

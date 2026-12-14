@@ -1,10 +1,9 @@
-import { migrateConfigObject, type StoredConfigurationV1 } from "@/features/compat";
+import { migrateConfigObject, type StoredCompatConfiguration } from "@/features/compat";
 import type { StoredConfig } from "@/features/config";
 import { getStorage, setStorage } from "@/features/extension";
 import { LazyAsync } from "@/features/utils";
 import { getTranslation } from "@/platform/shared/translate";
 import type { TranslateResult } from "@/platform/types";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
 import type { IosMessaging } from "../messaging";
 
 export class IosPlatformPage {
@@ -28,25 +27,20 @@ export class IosPlatformPage {
     return migrated;
   }
 
-  async getConfig(): Promise<StoredConfigurationV1> {
+  async getConfig(): Promise<StoredCompatConfiguration> {
     return this.updateConfig();
   }
 
   async saveConfig(config: StoredConfig) {
-    await this.messaging.invokeApp({ type: "SetConfig", args: JSON.stringify(config) });
+    await this.messaging.send("saveConfig", config);
     await setStorage("config", config);
   }
 
   // App config is the source of truth
-  async updateConfig(): Promise<StoredConfigurationV1> {
+  async updateConfig(): Promise<StoredCompatConfiguration> {
     const webConfigP = getStorage("config", {});
 
-    const appConfigP: Promise<StoredConfigurationV1> = this.messaging.invokeApp({
-      type: "GetConfig",
-      args: null,
-    }).then((
-      value,
-    ) => value ?? {});
+    const appConfigP = this.messaging.send("loadConfig", null);
     const [webConfig, appConfig] = await Promise.all([webConfigP, appConfigP]);
     if (webConfig != appConfig) {
       await setStorage("config", appConfig);
@@ -56,9 +50,5 @@ export class IosPlatformPage {
 
   translate(text: string): Promise<TranslateResult> {
     return getTranslation(text);
-  }
-
-  async userMigrateStep(args: UserMigrateRequest): Promise<UserMigrateState> {
-    return await this.messaging.invokeApp({ type: "UserMigrateStep", args });
   }
 }

@@ -229,6 +229,14 @@ extension YomikiriWebView {
         /// Returns JSON string or nil
         private func defaultMessageHandler(key: String, request: String) async throws -> String? {
             switch key {
+            case "loadConfig":
+                let configJson = try Storage.config.get()
+                return configJson
+            case "saveConfig":
+                let configJson = request
+                try Storage.config.set(configJson)
+                triggerConfigUpdateHook(messageHandler: self, configJSON: configJson)
+                return nil
             case "migrateConfig":
                 if configMigrated {
                     return "false"
@@ -243,8 +251,7 @@ extension YomikiriWebView {
                 ]
                 return try jsonSerialize(obj: versionInfo)
             case "updateDict":
-                var backendInstance = try backend.get()
-                let resp = try await backendInstance.updateDictionary()
+                let resp = try await Backend.updateDictionary()
                 return try jsonSerialize(obj: resp)
             case "openLink":
                 let urlString: String = try jsonDeserialize(json: request)
@@ -263,12 +270,8 @@ extension YomikiriWebView {
                 let req: TTSRequest = try jsonDeserialize(json: request)
                 try ttsSpeak(voice: req.voice, text: req.text)
                 return nil
-            case "invokeApp":
-                var backendInstance = try backend.get()
-                return try backendInstance.backend.get().uniffiInvokeApp(command: request)
             case "invoke":
-                var backendInstance = try backend.get()
-                return try backendInstance.backend.get().uniffiInvoke(command: request)
+                return try Backend.get().uniffiInvoke(command: request)
             default:
                 throw "Invalid command key: \(key)"
             }

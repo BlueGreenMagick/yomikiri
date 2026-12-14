@@ -2,17 +2,15 @@ use anyhow::Result;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use crate::db::migrate::{UserMigrateRequest, UserMigrateState};
 use crate::db::JsonStoreKey;
+use crate::db::RustDatabase;
 use crate::error::{FFIResult, ToUniFFIResult};
-use crate::RustBackend;
 
 #[derive(Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "type", content = "args")]
 pub enum AppCommand {
     GetConfig(()),
     SetConfig(Option<String>),
-    UserMigrateStep(UserMigrateRequest),
 }
 
 #[derive(Debug, Serialize, JsonSchema)]
@@ -20,17 +18,16 @@ pub enum AppCommand {
 pub enum AppCommandResultSpec {
     GetConfig(Option<String>),
     SetConfig(()),
-    UserMigrateStep(UserMigrateState),
 }
 
 #[uniffi::export]
-impl RustBackend {
+impl RustDatabase {
     pub fn uniffi_invoke_app(&self, command: String) -> FFIResult<String> {
         self.invoke_app(&command).uniffi()
     }
 }
 
-impl RustBackend {
+impl RustDatabase {
     pub fn invoke_app(&self, command: &str) -> Result<String> {
         use AppCommand::*;
 
@@ -39,17 +36,16 @@ impl RustBackend {
         let json = match cmd {
             GetConfig(_) => serde_json::to_string(&self.get_config()?)?,
             SetConfig(args) => serde_json::to_string(&self.set_config(args)?)?,
-            UserMigrateStep(args) => serde_json::to_string(&self.db.do_user_migration(args)?)?,
         };
 
         Ok(json)
     }
 
     pub fn get_config(&self) -> Result<Option<String>> {
-        JsonStoreKey::web_config_v4().get(&self.db.conn())
+        JsonStoreKey::web_config_v4().get(&self.conn())
     }
 
     pub fn set_config(&self, args: Option<String>) -> Result<()> {
-        JsonStoreKey::web_config_v4().set(&self.db.conn(), args)
+        JsonStoreKey::web_config_v4().set(&self.conn(), args)
     }
 }

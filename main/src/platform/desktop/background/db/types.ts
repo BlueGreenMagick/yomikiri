@@ -5,10 +5,6 @@ export interface YomikiriDBSchema extends DBSchema {
     key: "yomikiri-dictionary" | "JMdict_e.gz" | "JMnedict.xml.gz";
     value: Uint8Array;
   };
-  store: {
-    key: string;
-    value: unknown;
-  };
 }
 
 export type FileName = YomikiriDBSchema["files"]["key"];

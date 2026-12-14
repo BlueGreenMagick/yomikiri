@@ -2,7 +2,7 @@ import type { AnkiNote } from "@/features/anki";
 import { YomikiriError } from "@/features/error";
 import { createPromise } from "@/features/utils";
 import type { TTSVoice } from "@/platform/types";
-import type { StoredConfigurationV1 } from "../compat/types/typesV1";
+import type { StoredCompatConfiguration } from "../compat";
 
 export type StorageHandler = (change: chrome.storage.StorageChange) => void;
 
@@ -23,7 +23,7 @@ export interface ApiInitializeOptions {
 
 /// Must not contain 'undefined'
 interface StorageValues {
-  config: StoredConfigurationV1;
+  config: StoredCompatConfiguration;
   // desktop
   "deferred-anki-note": AnkiNote[];
   "deferred-anki-note-errors": string[];

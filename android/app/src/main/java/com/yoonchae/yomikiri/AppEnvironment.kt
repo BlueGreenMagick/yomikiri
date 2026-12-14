@@ -9,7 +9,7 @@ class AppEnvironment(
     val context: Context = context.applicationContext
 
     val db: RustDatabase = createRustDatabase(this.context)
-    val backendManager: BackendManager = BackendManager(this.context, db)
+    val backendManager: BackendManager = BackendManager(this.context)
 
     suspend fun close() {
         db.close()

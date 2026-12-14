@@ -2,7 +2,7 @@ import type { AnyPlatform, TTSVoice } from "@/platform/types";
 import { VERSION } from "consts";
 import { type Writable, writable } from "svelte/store";
 import type { AnkiTemplate } from "./anki";
-import type { StoredConfigurationV1 } from "./compat";
+import type { StoredCompatConfiguration } from "./compat";
 import { Disposable, log } from "./utils";
 
 // v0.2.0 ~
@@ -286,7 +286,7 @@ export class Config {
 
 export async function migrateIfNeeded(
   platform: AnyPlatform,
-  configObject: StoredConfigurationV1,
+  configObject: StoredCompatConfiguration,
 ): Promise<StoredConfig> {
   if (configObject.config_version === CONFIG_VERSION) {
     return configObject as StoredConfig;

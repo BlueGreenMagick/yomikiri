@@ -2,7 +2,6 @@ mod db;
 mod error;
 pub mod invoke;
 
-use crate::db::RustDatabase;
 use crate::error::{FFIResult, ToUniFFIResult};
 use crate::invoke::{AppCommand, AppCommandResultSpec};
 
@@ -54,15 +53,10 @@ pub struct AppTypeBindingExports {
 #[derive(uniffi::Object)]
 pub struct RustBackend {
     inner: Mutex<SharedBackend<Mmap>>,
-    #[allow(dead_code)]
-    db: Arc<RustDatabase>,
 }
 
 impl RustBackend {
-    pub(crate) fn try_from_paths<P: AsRef<Path>>(
-        dict_path: P,
-        db: Arc<RustDatabase>,
-    ) -> Result<Arc<RustBackend>> {
+    pub(crate) fn try_from_paths<P: AsRef<Path>>(dict_path: P) -> Result<Arc<RustBackend>> {
         setup_logger();
         let tokenizer = create_tokenizer();
         let dictionary = create_dictionary_from_path(dict_path)?;
@@ -71,7 +65,7 @@ impl RustBackend {
             dictionary,
         };
         let inner = Mutex::new(inner);
-        let backend = RustBackend { inner, db };
+        let backend = RustBackend { inner };
         Ok(Arc::new(backend))
     }
 }
@@ -79,8 +73,8 @@ impl RustBackend {
 #[uniffi::export]
 impl RustBackend {
     #[uniffi::constructor]
-    pub fn new(dict_path: String, db: Arc<RustDatabase>) -> FFIResult<Arc<RustBackend>> {
-        Self::try_from_paths(&dict_path, db).uniffi()
+    pub fn new(dict_path: String) -> FFIResult<Arc<RustBackend>> {
+        Self::try_from_paths(&dict_path).uniffi()
     }
 
     pub fn uniffi_invoke(&self, command: String) -> FFIResult<String> {

@@ -1,4 +1,4 @@
-import type { StoredConfigurationV1 } from "@/features/compat";
+import type { StoredCompatConfiguration } from "@/features/compat";
 import type { StoredConfig } from "@/features/config";
 import {
   extensionManifest,
@@ -7,7 +7,6 @@ import {
   japaneseTtsVoices,
   setStorage,
 } from "@/features/extension";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
 import type { IPlatform, TTSRequest, TTSVoice, VersionInfo } from "../types";
 import type { DesktopPlatformBackground } from "./background/platform";
 import { sendDesktopExtensionMessage } from "./message";
@@ -37,7 +36,7 @@ export class DesktopPlatform implements IPlatform {
     return new DesktopPlatform(page, background);
   }
 
-  async getConfig(): Promise<StoredConfigurationV1> {
+  async getConfig(): Promise<StoredCompatConfiguration> {
     return await getStorage("config", {});
   }
 
@@ -95,15 +94,5 @@ export class DesktopPlatform implements IPlatform {
     } else {
       return sendDesktopExtensionMessage("DesktopPlatform.migrateConfig", undefined);
     }
-  }
-
-  async userMigrateStep(_req: UserMigrateRequest): Promise<UserMigrateState> {
-    await Promise.resolve();
-    throw new Error("Unimplemented");
-  }
-
-  async finishMigration(): Promise<void> {
-    await Promise.resolve();
-    throw new Error("Unimplemented");
   }
 }

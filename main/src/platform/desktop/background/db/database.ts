@@ -1,18 +1,15 @@
-import { type IDBPDatabase, openDB } from "idb";
-import { migrateDB } from "./compat";
+import { deleteDB, type IDBPDatabase, openDB } from "idb";
 import { FilesDB } from "./filesDB";
-import { StoreDB } from "./storeDB";
 import type { YomikiriDBSchema } from "./types";
 
 const DB_NAME = "yomikiri";
 
-const IDB_VERSION = 2;
+const DB_FILES_STORE = "files";
 
 export class Database {
   private constructor(
     private db: IDBPDatabase<YomikiriDBSchema>,
     public files = new FilesDB(this.db),
-    public store = new StoreDB(this.db),
   ) {}
 
   static async init(): Promise<Database> {
@@ -22,9 +19,31 @@ export class Database {
 }
 
 async function openFilesDB(): Promise<IDBPDatabase<YomikiriDBSchema>> {
-  return await openDB<YomikiriDBSchema>(DB_NAME, IDB_VERSION, {
-    upgrade(db, oldVersion) {
-      migrateDB(db, oldVersion);
+  return await openDB<YomikiriDBSchema>(DB_NAME, 1, {
+    upgrade(db) {
+      let has_files_store = false;
+      for (const name of db.objectStoreNames) {
+        if (name === DB_FILES_STORE) {
+          has_files_store = true;
+        } else {
+          db.deleteObjectStore(name);
+        }
+      }
+      if (!has_files_store) {
+        db.createObjectStore(DB_FILES_STORE);
+      }
+
+      void deleteUnusedDBs();
     },
   });
+}
+
+/** Deletes unused idb databases */
+async function deleteUnusedDBs(): Promise<void> {
+  const dbs = await indexedDB.databases();
+  for (const db of dbs) {
+    if (db.name !== undefined && db.name !== DB_NAME) {
+      await deleteDB(db.name);
+    }
+  }
 }

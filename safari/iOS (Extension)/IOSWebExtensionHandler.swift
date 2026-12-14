@@ -37,12 +37,12 @@ class IOSWebExtensionHandler: NSObject, NSExtensionRequestHandling {
                     let ver = ProcessInfo.processInfo.operatingSystemVersion
                     let iosVersion = IosVersion(major: ver.majorVersion, minor: ver.minorVersion, patch: ver.patchVersion)
                     jsonResponse = try jsonSerialize(obj: iosVersion)
-                case "invokeApp":
-                    var backendInstance = try backend.get()
-                    jsonResponse = try backendInstance.backend.get().uniffiInvokeApp(command: request)
+                case "loadConfig":
+                    jsonResponse = try Storage.config.get()
+                case "saveConfig":
+                    try Storage.config.set(request)
                 case "invoke":
-                    var backendInstance = try backend.get()
-                    jsonResponse = try backendInstance.backend.get().uniffiInvoke(command: request)
+                    jsonResponse = try Backend.get().uniffiInvoke(command: request)
                 default:
                     throw "Invalid command key: \(key)"
                 }

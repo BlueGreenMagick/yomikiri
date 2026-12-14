@@ -1,10 +1,8 @@
 import { expect, test } from "vitest";
-import { migrateV1 } from "./migrateV1";
-import type { StoredConfigurationV1 } from "./types/typesV1";
+import type { StoredConfig } from "./shared";
+import { type Configuration_2, migrateConfiguration_2 } from "./v2";
 
-type StoredConfigurationVersion2 = StoredConfigurationV1 & { config_version: 2 };
-
-const config2: StoredConfigurationVersion2 = {
+const v2Config: StoredConfig<Configuration_2> = {
   version: "0.1.3",
   "anki.enabled": true,
   "anki.connect_port": 8766,
@@ -99,7 +97,6 @@ const config2: StoredConfigurationVersion2 = {
   config_version: 2,
 };
 
-test("migrate StoredConfigurationV1(config_version=2) to StoredConfigurationV2", () => {
-  const { config } = migrateV1({ config: JSON.stringify(config2) });
-  expect(JSON.parse(config)).toMatchSnapshot();
+test("migrate v2 config to v3", () => {
+  expect(migrateConfiguration_2(v2Config)).toMatchSnapshot();
 });

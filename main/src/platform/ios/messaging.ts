@@ -1,3 +1,5 @@
+import type { StoredCompatConfiguration } from "@/features/compat";
+import type { StoredConfig } from "@/features/config";
 import { handleResponseMessage } from "@/features/utils";
 import type {
   Command,
@@ -6,13 +8,6 @@ import type {
   CommandResultOf,
   CommandTypes,
 } from "@/platform/shared/invoke";
-import type {
-  AppCommandOf,
-  AppCommandResult,
-  AppCommandResultOf,
-  AppCommandTypes,
-} from "@/platform/shared/invokeApp";
-import type { AppCommand } from "@yomikiri/backend-uniffi-bindings";
 import type { TTSRequest, TTSVoice } from "../types";
 import { sendIosExtensionMessage } from "./extensionMessage";
 
@@ -23,7 +18,8 @@ export interface AppMessageMap {
   iosVersion: [null, IosVersion];
 
   invoke: [Command, CommandResult];
-  invokeApp: [AppCommand, AppCommandResult];
+  loadConfig: [null, StoredCompatConfiguration];
+  saveConfig: [StoredConfig, void];
 }
 
 export type AppRequest<K extends keyof AppMessageMap> = AppMessageMap[K][0];
@@ -76,13 +72,6 @@ export class IosMessaging {
       const req: IosMessagingSendRequest<K> = { key, request };
       return sendIosExtensionMessage("IosMessaging.send", req);
     }
-  }
-
-  async invokeApp<C extends AppCommandTypes>(
-    command: AppCommandOf<C>,
-  ): Promise<AppCommandResultOf<C>> {
-    const result = await this.send("invokeApp", command);
-    return result as AppCommandResultOf<C>;
   }
 
   async invokeBackend<C extends CommandTypes>(

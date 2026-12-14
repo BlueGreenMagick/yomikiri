@@ -1,7 +1,6 @@
-import type { StoredConfigurationV1 } from "@/features/compat";
+import type { StoredCompatConfiguration } from "@/features/compat";
 import type { StoredConfig } from "@/features/config";
 import type { PromiseOrValue } from "@/features/utils";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
 import type { AndroidPlatform } from "../android";
 import type { DesktopPlatform } from "../desktop";
 import type { IosPlatform } from "../ios";
@@ -15,7 +14,7 @@ export interface IPlatformConsts {
 }
 
 export interface IPlatform extends IPlatformConsts {
-  getConfig(): Promise<StoredConfigurationV1>;
+  getConfig(): Promise<StoredCompatConfiguration>;
   /** Triggers when config is changed (regardless of whether changed in current tab or not) */
   subscribeConfig(subscriber: (config: StoredConfig) => unknown): void;
   saveConfig: (config: StoredConfig) => Promise<void>;
@@ -27,9 +26,6 @@ export interface IPlatform extends IPlatformConsts {
   /** Opens url in new tab */
   openExternalLink(url: string): void;
   migrateConfig(): Promise<StoredConfig>;
-
-  userMigrateStep(args: UserMigrateRequest): Promise<UserMigrateState>;
-  finishMigration(): Promise<void>;
 }
 
 export interface VersionInfo {

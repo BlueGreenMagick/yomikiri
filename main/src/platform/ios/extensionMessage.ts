@@ -1,11 +1,10 @@
-import type { StoredConfigurationV1 } from "@/features/compat";
+import type { StoredCompatConfiguration } from "@/features/compat";
 import type { StoredConfig } from "@/features/config";
 import {
   type ExtensionMessage,
   type MessageByKey,
   sendExtensionMessage,
 } from "@/features/extension/message";
-import type { UserMigrateRequest, UserMigrateState } from "@yomikiri/backend-uniffi-bindings";
 import type { TranslateResult, TTSRequest, TTSVoice } from "../types";
 import type { AnkiAddNoteReq } from "../types/anki";
 import type { AnyAppResponse, AnyIosMessagingSendRequest } from "./messaging";
@@ -16,13 +15,12 @@ export interface SetStoreRequest {
 }
 
 export type IosExtensionMessage =
-  | ExtensionMessage<"IosPlatform.getConfig", void, StoredConfigurationV1>
+  | ExtensionMessage<"IosPlatform.getConfig", void, StoredCompatConfiguration>
   | ExtensionMessage<"IosPlatform.saveConfig", StoredConfig, void>
   | ExtensionMessage<"IosPlatform.playTTS", TTSRequest, void>
   | ExtensionMessage<"IosPlatform.translate", string, TranslateResult>
   | ExtensionMessage<"IosPlatform.migrateConfig", void, StoredConfig>
   | ExtensionMessage<"IosPlatform.japaneseTTSVoices", void, TTSVoice[]>
-  | ExtensionMessage<"IosPlatform.userMigrateStep", UserMigrateRequest, UserMigrateState>
   | ExtensionMessage<"IosAnkiApi.addNote", AnkiAddNoteReq, boolean>
   | ExtensionMessage<"IosMessaging.send", AnyIosMessagingSendRequest, AnyAppResponse>;
 

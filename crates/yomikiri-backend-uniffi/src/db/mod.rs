@@ -1,5 +1,4 @@
 mod db_migrate;
-pub mod migrate;
 mod store;
 
 use std::sync::{Arc, Mutex, MutexGuard};

@@ -19,6 +19,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -156,7 +157,7 @@ private suspend fun handleWebMessage(
                 builder.success(result)
             }
             "invokeApp" -> {
-                val value = appEnv.backendManager.withBackend { backend -> backend.uniffiInvokeApp(msg.request) }
+                val value = withContext(Dispatchers.IO) { db.uniffiInvokeApp(msg.request) }
                 builder.jsonSuccess(value)
             }
             "invoke" -> {

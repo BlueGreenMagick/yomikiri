@@ -4,30 +4,16 @@ import Foundation
 
 private let defaults = getSharedDefaults()
 
-/// @deprecated: Use rust backend DB instead.
-/// This struct is only used for migration purposes
-///
 /// Wrapper for shared storage between app and extensions
 /// Each value saved in Storage has its own getter and setter
-public enum LegacyStorage {
-    public static var config: LegacyStoragePropertyWithDefault<String> {
-        .init(key: "config", other: "{}")
-    }
-
-    public static var jmdictEtag: LegacyStorageProperty<String> {
-        .init(key: "dict.jmdict.etag")
-    }
-
-    public static var jmnedictEtag: LegacyStorageProperty<String> {
-        .init(key: "dict.jmnedict.etag")
-    }
-
-    public static var dictSchemaVer: LegacyStorageProperty<Int> {
-        .init(key: "dict.schema_ver")
-    }
+public enum Storage {
+    public static let config = StoragePropertyWithDefault<String>(key: "config", other: "{}")
+    public static let jmdictEtag = StorageProperty<String>(key: "dict.jmdict.etag")
+    public static let jmnedictEtag = StorageProperty<String>(key: "dict.jmnedict.etag")
+    public static let dictSchemaVer = StorageProperty<Int>(key: "dict.schema_ver")
 }
 
-public struct LegacyStorageProperty<T> {
+public struct StorageProperty<T> {
     let key: String
 
     public func get() throws -> T? {
@@ -39,7 +25,7 @@ public struct LegacyStorageProperty<T> {
     }
 }
 
-public struct LegacyStoragePropertyWithDefault<T> {
+public struct StoragePropertyWithDefault<T> {
     let key: String
     let other: T
 
