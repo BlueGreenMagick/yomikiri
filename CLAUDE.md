@@ -101,7 +101,7 @@ These commands are defined in the directory's `mise.toml` file. The project uses
 
 ## Development Workflow
 
-## Key Development Patterns
+## Guidelines
 
 - Shared types defined in `crates/yomikiri-backend/src`
   - TypeScript bindings generated via `mise run generate-tsbinding`
@@ -109,3 +109,7 @@ These commands are defined in the directory's `mise.toml` file. The project uses
 - Memory optimization is critical for backend crate for iOS (web extension has a memory limit of 80MB)
 - Resources such as dictionary files and platform bindings are auto-generated into `/generated/`
   - Don't edit the generated files directly.
+
+### Rust
+
+- Numeric types: Use `i32` for integers and `f64` for floats by default. This provides consistency across the codebase and with other languages. Use another type only when there is a specific need, such as when it is critical for performance or memory use. Comment why.
