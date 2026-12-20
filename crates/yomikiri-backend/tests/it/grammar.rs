@@ -39,7 +39,10 @@ fn test_grammar(
     test_rule_exists(includes);
     test_rule_exists(excludes);
 
-    let char_at = sentence_inp.chars().position(|c| c == '＿').unwrap_or(0);
+    let char_at = sentence_inp
+        .encode_utf16()
+        .position(|c| c == '＿' as u16)
+        .unwrap_or(0);
     let sentence = sentence_inp.replace('＿', "");
     let result = BACKEND.tokenize(&sentence, char_at)?;
 

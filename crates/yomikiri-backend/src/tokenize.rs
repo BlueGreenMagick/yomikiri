@@ -23,7 +23,7 @@ use yomikiri_unidic_types::{
 pub struct Token {
     /// NFC normalized
     pub text: String,
-    /// first code point index of token in pre-normalized sentence
+    /// first UTF-16 code unit index of token in pre-normalized sentence
     pub start: u32,
     pub children: Vec<Token>,
     // fields from TokenDetails
@@ -38,7 +38,7 @@ pub struct Token {
 pub(crate) struct InnerToken {
     /// NFC normalized
     pub text: String,
-    /// first code point index of token in pre-normalized sentence
+    /// first UTF-16 code unit index of token in pre-normalized sentence
     pub start: u32,
     pub children: Vec<InnerToken>,
     // fields from TokenDetails
@@ -202,7 +202,7 @@ impl TokenDetails {
 impl<D: AsRef<[u8]> + 'static> SharedBackend<D> {
     /// Tokenizes sentence and returns the tokens, and DicEntry of token that contains character at char_idx.
     ///
-    /// char_idx: code point index of selected character in sentence
+    /// char_idx: UTF-16 code unit index of selected character in sentence
     pub fn tokenize(&self, sentence: &'_ str, char_idx: usize) -> Result<TokenizeResult> {
         let mut tokens = self.tokenize_inner(sentence)?;
         if tokens.is_empty() {
@@ -240,7 +240,7 @@ impl<D: AsRef<[u8]> + 'static> SharedBackend<D> {
     /// `sentence` is tokenized and its output Vec<LinderaToken> is converted into Vec<InnerToken>.
     ///
     /// if `sentence` is not in NFC normalized form, it is normalized before fed to lindera,
-    /// and `token.start` is calculated as code point position in pre-normalized sentence.
+    /// and `token.start` is calculated as UTF-16 code unit position in pre-normalized sentence.
     fn tokenize_inner(&self, sentence: &'_ str) -> Result<Vec<InnerToken>> {
         let is_normalized = is_nfc(sentence);
         let normalized_sentence = if is_normalized {
@@ -253,7 +253,13 @@ impl<D: AsRef<[u8]> + 'static> SharedBackend<D> {
         let mut ltokens = self.tokenizer.tokenize(&normalized_sentence)?;
         let mut tokens = Vec::with_capacity(ltokens.capacity());
 
-        let mut original_char_indices = sentence.char_indices().enumerate();
+        // (UTF-16 code unit index, (byte index, char))
+        let mut original_char_indices =
+            sentence.char_indices().scan(0, |utf16_idx, (byte_idx, c)| {
+                let start = *utf16_idx;
+                *utf16_idx += c.len_utf16();
+                Some((start, (byte_idx, c)))
+            });
         let mut graphemes = if is_normalized {
             None
         } else {

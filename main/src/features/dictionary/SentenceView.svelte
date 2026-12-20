@@ -4,7 +4,7 @@
   import RubyText from "../../features/components/RubyText.svelte";
 
   export let tokens: Token[];
-  // code point index
+  // UTF-16 code unit index
   export let selectedCharAt = 0;
 
   let selectedTokenIdx = 0;

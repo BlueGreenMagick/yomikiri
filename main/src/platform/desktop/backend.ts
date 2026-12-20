@@ -1,4 +1,4 @@
-import { type ProgressTask, toCodePointIndex } from "@/features/utils";
+import type { ProgressTask } from "@/features/utils";
 import { cleanTokenizeResult, emptyTokenizeResult } from "../shared/backend";
 import type { CommandOf, CommandResultOf, CommandTypes } from "../shared/invoke";
 import type {
@@ -49,11 +49,9 @@ export class DesktopBackend implements IBackend {
       throw new RangeError(`charAt is out of range: ${charAt}, ${text}`);
     }
 
-    const codePointAt = toCodePointIndex(text, charAt);
-
     const args = {
       sentence: text,
-      char_idx: codePointAt,
+      char_idx: charAt,
     };
     const result = await this.invoke({ type: "Tokenize", args });
     cleanTokenizeResult(result);
@@ -69,10 +67,9 @@ export class DesktopBackend implements IBackend {
       throw new RangeError(`charAt is out of range: ${charAt}, ${term}`);
     }
 
-    const codePointAt = toCodePointIndex(term, charAt);
     const args = {
       query: term,
-      char_idx: codePointAt,
+      char_idx: charAt,
     };
 
     const result = await this.invoke({ type: "Search", args });

@@ -9,6 +9,8 @@ export type * from "@yomikiri/backend-bindings";
 export interface TokenizeRequest {
   text: string;
   /**
+   * UTF-16 code unit index.
+   *
    * Defaults to 0 if not specified.
    */
   charAt?: number | undefined;
@@ -16,7 +18,11 @@ export interface TokenizeRequest {
 
 export interface SearchRequest {
   term: string;
-  /** Defaults to 0 if not specified. */
+  /**
+   * UTF-16 code unit index.
+   *
+   * Defaults to 0 if not specified.
+   */
   charAt?: number | undefined;
 }
 
