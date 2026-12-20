@@ -79,7 +79,7 @@ const ENTRY_POINTS: EntryPoints = {
     content: {
       context: "contentScript",
     },
-    popup: {},
+    popup: { context: "popup" },
     "x-callback": {},
   },
   iosapp: {
