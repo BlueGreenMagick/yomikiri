@@ -71,7 +71,7 @@ function runAddDeferredNoteTaskInBackground(ankiApi: DesktopAnkiApi) {
 }
 
 handleBrowserLoad(() => {
-  void initialize();
+  void lazyInitialize.get();
 });
 
 ExtensionMessageListener.init<DesktopExtensionMessage>()

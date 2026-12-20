@@ -80,7 +80,7 @@ ExtensionMessageListener.init<IosExtensionMessage>()
   .verify();
 
 handleBrowserLoad(() => {
-  void initializeCtx();
+  void lazyCtx.get();
 });
 
 ExtensionStreamListener.init<IosExtensionStream>().done().verify();
