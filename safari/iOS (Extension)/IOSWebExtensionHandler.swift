@@ -25,7 +25,7 @@ class IOSWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         let completionHandler = context.completeRequest
         Task {
             let realResponse: [String: Any]
-            var jsonResponse: String? = nil
+            var jsonResponse = "null"
             do {
                 switch key {
                 case "addNote":
