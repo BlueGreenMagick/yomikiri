@@ -76,9 +76,10 @@ export class DesktopPlatform implements IPlatform {
     }
   }
 
+  /** Translation is always done in background. */
   translate(text: string) {
-    if (this.page) {
-      return this.page.translate(text);
+    if (this.background) {
+      return this.background.translate(text);
     } else {
       return sendDesktopExtensionMessage("DesktopPlatform.translate", text);
     }

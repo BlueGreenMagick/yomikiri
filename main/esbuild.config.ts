@@ -71,6 +71,8 @@ const ENTRY_POINTS: EntryPoints = {
     },
     options: {},
     popup: {},
+    /** Only used in Chrome */
+    offscreen: {},
   },
   ios: {
     background: {

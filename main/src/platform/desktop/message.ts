@@ -25,6 +25,13 @@ export type DesktopExtensionMessage =
   | ExtensionMessage<"DesktopAnkiApi.addNote", AnkiAddNoteReq, boolean>
   | ExtensionMessage<"DesktopAnkiApi.addDeferredNotes", void, void | null>;
 
+/** Messages sent from background to offscreen document. Only in Chrome. */
+export type DesktopOffscreenMessage = ExtensionMessage<
+  "DesktopOffscreen.translate",
+  string,
+  string
+>;
+
 type Keys = DesktopExtensionMessage["key"];
 
 type ByKey<K extends Keys> = MessageByKey<DesktopExtensionMessage, K>;

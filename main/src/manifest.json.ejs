@@ -87,6 +87,9 @@
 <% if (!firefox) { -%>
     "tts",
 <% } -%>
+<% if (chrome) { -%>
+    "offscreen",
+<% } -%>
 <% if (ios) { -%>
     "nativeMessaging",
     "declarativeNetRequestWithHostAccess",
