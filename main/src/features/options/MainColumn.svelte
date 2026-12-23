@@ -17,7 +17,7 @@
     <GroupDictionary {ctx} />
   {/if}
   {#if ctx.platformType === "desktop" && PLATFORM === "chrome"}
-    <GroupTranslation />
+    <GroupTranslation {ctx} />
   {/if}
   <GroupAbout {ctx} />
 </div>

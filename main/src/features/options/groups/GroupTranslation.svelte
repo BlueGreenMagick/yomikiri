@@ -1,12 +1,11 @@
 <script lang="ts">
+  import type { AppCtx, DesktopCtx } from "@/features/ctx";
   import Utils from "@/features/utils";
-  import {
-    type ChromeTranslatorAvailability,
-    chromeTranslatorAvailability,
-    downloadChromeTranslator,
-  } from "@/platform/desktop";
+  import type { ChromeTranslatorAvailability } from "@/platform/desktop";
   import GroupedOptions from "../GroupedOptions.svelte";
   import OptionButton from "../items/OptionButton.svelte";
+
+  export let ctx: AppCtx<DesktopCtx>;
 
   let availability: ChromeTranslatorAvailability | "loading" = "loading";
   let downloadProgress: number | null = null;
@@ -17,7 +16,7 @@
     (availability === "downloadable" || downloadError !== "");
 
   async function updateAvailability() {
-    availability = await chromeTranslatorAvailability();
+    availability = await ctx.platform.chromeTranslatorAvailability();
   }
 
   /** Must be called on user activation to start model download. */
@@ -25,7 +24,7 @@
     downloadError = "";
     downloadProgress = 0;
     try {
-      await downloadChromeTranslator((progress) => {
+      await ctx.platform.downloadChromeTranslator((progress) => {
         downloadProgress = progress;
       });
     } catch (err) {

@@ -9,6 +9,7 @@ import {
 } from "@/features/extension";
 import type { IPlatform, TTSRequest, TTSVoice, VersionInfo } from "../types";
 import type { DesktopPlatformBackground } from "./background/platform";
+import { chromeTranslatorAvailability, downloadChromeTranslator } from "./chromeTranslator";
 import { sendDesktopExtensionMessage } from "./message";
 import type { DesktopPlatformPage } from "./page/platform";
 
@@ -75,6 +76,9 @@ export class DesktopPlatform implements IPlatform {
       return sendDesktopExtensionMessage("DesktopPlatform.playTTS", req);
     }
   }
+
+  readonly chromeTranslatorAvailability = chromeTranslatorAvailability;
+  readonly downloadChromeTranslator = downloadChromeTranslator;
 
   /** Translation is always done in background. */
   translate(text: string) {
