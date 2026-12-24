@@ -9,6 +9,7 @@ import AVFoundation
 import Foundation
 import os.log
 import SwiftUI
+import Translation
 import YomikiriTokenizer
 
 let synthesizer = AVSpeechSynthesizer()
@@ -93,6 +94,39 @@ func ttsSpeak(voice: TTSVoice?, text: String) throws {
 
     utterance.voice = ttsVoice
     synthesizer.speak(utterance)
+}
+
+@available(iOS 26.0, *)
+var appleTranslatorSourceLanguage: Locale.Language { Locale.Language(identifier: "ja") }
+@available(iOS 26.0, *)
+var appleTranslatorTargetLanguage: Locale.Language { Locale.Language(identifier: "en") }
+
+/// Returns one of "unsupported", "unavailable", "downloadable", "available".
+func appleTranslatorAvailability() async -> String {
+    guard #available(iOS 26.0, *) else {
+        return "unsupported"
+    }
+    let status = await LanguageAvailability().status(from: appleTranslatorSourceLanguage, to: appleTranslatorTargetLanguage)
+    switch status {
+    case .installed:
+        return "available"
+    case .supported:
+        return "downloadable"
+    case .unsupported:
+        return "unavailable"
+    @unknown default:
+        return "unavailable"
+    }
+}
+
+/// Throws if the translation models are not installed.
+func appleTranslate(text: String) async throws -> String {
+    guard #available(iOS 26.0, *) else {
+        throw "Apple translation requires iOS 26 or later"
+    }
+    let session = TranslationSession(installedSource: appleTranslatorSourceLanguage, target: appleTranslatorTargetLanguage)
+    let response = try await session.translate(text)
+    return response.targetText
 }
 
 struct TTSVoice: Codable {

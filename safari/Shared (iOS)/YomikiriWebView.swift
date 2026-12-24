@@ -272,6 +272,13 @@ extension YomikiriWebView {
                 return nil
             case "invoke":
                 return try Backend.get().uniffiInvoke(command: request)
+            case "appleTranslate":
+                let text: String = try jsonDeserialize(json: request)
+                let translated = try await appleTranslate(text: text)
+                return try jsonSerialize(obj: translated)
+            case "appleTranslatorAvailability":
+                let availability = await appleTranslatorAvailability()
+                return try jsonSerialize(obj: availability)
             default:
                 throw "Invalid command key: \(key)"
             }

@@ -43,6 +43,10 @@ class IOSWebExtensionHandler: NSObject, NSExtensionRequestHandling {
                     try Storage.config.set(request)
                 case "invoke":
                     jsonResponse = try Backend.get().uniffiInvoke(command: request)
+                case "appleTranslate":
+                    let text: String = try jsonDeserialize(json: request)
+                    let translated = try await appleTranslate(text: text)
+                    jsonResponse = try jsonSerialize(obj: translated)
                 default:
                     throw "Invalid command key: \(key)"
                 }

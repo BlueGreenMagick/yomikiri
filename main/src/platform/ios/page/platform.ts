@@ -48,7 +48,17 @@ export class IosPlatformPage {
     return appConfig;
   }
 
-  translate(text: string): Promise<TranslateResult> {
-    return getTranslation(text);
+  /**
+   * Tries Apple translation (iOS 26+) first.
+   * Falls back to Google Translate if it is not available or fails.
+   */
+  async translate(text: string): Promise<TranslateResult> {
+    try {
+      const translated = await this.messaging.send("appleTranslate", text);
+      return { translated };
+    } catch (err) {
+      console.warn("Apple translation failed. Falling back to Google Translate.", err);
+    }
+    return await getTranslation(text);
   }
 }

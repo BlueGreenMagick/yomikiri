@@ -7,11 +7,13 @@
 
 import os.log
 import SwiftUI
+import Translation
 import WebKit
 import YomikiriTokenizer
 
 struct OptionsView: View {
     @StateObject var viewModel = ViewModel()
+    @StateObject var translatorDownloader = AppleTranslatorDownloader()
     @EnvironmentObject var errorHandler: ErrorHandler
     @EnvironmentObject var appState: AppState
 
@@ -49,6 +51,11 @@ struct OptionsView: View {
         }
         .navigationViewStyle(.stack)
         .background(OptionsView.BACKGROUND_COLOR)
+        .background {
+            if #available(iOS 26.0, *) {
+                AppleTranslatorDownloadView(downloader: translatorDownloader)
+            }
+        }
     }
 
     init() {
@@ -61,8 +68,12 @@ struct OptionsView: View {
     }
 
     func messageHandler() -> YomikiriWebView.ExtraMessageHandler {
-        { (key: String, _: Any) in
+        let translatorDownloader = self.translatorDownloader
+        return { (key: String, _: Any) in
             switch key {
+                case "appleTranslatorDownload":
+                    try await translatorDownloader.download()
+                    return Optional.some(nil)
                 case "ankiIsInstalled":
                     let val = ankiIsInstalled()
                     return try jsonSerialize(obj: val)
@@ -94,6 +105,57 @@ extension OptionsView {
     @MainActor
     class ViewModel: ObservableObject {
         init() {}
+    }
+}
+
+/// Bridges a download request from the webview to SwiftUI `translationTask`,
+/// which shows the system sheet to download translation models.
+@MainActor
+final class AppleTranslatorDownloader: ObservableObject {
+    @Published fileprivate var requestCount = 0
+    private var continuation: CheckedContinuation<Void, Error>?
+
+    func download() async throws {
+        if continuation != nil {
+            throw "Translation model download is already in progress"
+        }
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+            continuation = cont
+            requestCount += 1
+        }
+    }
+
+    fileprivate func finish(_ result: Result<Void, Error>) {
+        continuation?.resume(with: result)
+        continuation = nil
+    }
+}
+
+@available(iOS 26.0, *)
+private struct AppleTranslatorDownloadView: View {
+    @ObservedObject var downloader: AppleTranslatorDownloader
+    @State private var configuration: TranslationSession.Configuration?
+
+    var body: some View {
+        Color.clear
+            .translationTask(configuration) { session in
+                do {
+                    try await session.prepareTranslation()
+                    downloader.finish(.success(()))
+                } catch {
+                    downloader.finish(.failure(error))
+                }
+            }
+            .onReceive(downloader.$requestCount.dropFirst()) { _ in
+                if configuration == nil {
+                    configuration = TranslationSession.Configuration(
+                        source: appleTranslatorSourceLanguage,
+                        target: appleTranslatorTargetLanguage
+                    )
+                } else {
+                    configuration?.invalidate()
+                }
+            }
     }
 }
 

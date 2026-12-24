@@ -16,6 +16,8 @@ export interface AppMessageMap {
   ttsVoices: [null, TTSVoice[]];
   tts: [TTSRequest, null];
   iosVersion: [null, IosVersion];
+  /** Throws if Apple translation is not available. */
+  appleTranslate: [string, string];
 
   invoke: [Command, CommandResult];
   loadConfig: [null, StoredCompatConfiguration];

@@ -10,6 +10,7 @@ import type {
 } from "../shared/invoke";
 import type { TTSRequest, TTSVoice, VersionInfo } from "../types";
 import type { RawAnkiInfo } from "./anki";
+import type { AppleTranslatorAvailability } from "./appleTranslator";
 
 declare global {
   interface Window {
@@ -43,6 +44,11 @@ export interface MessageWebviewMap {
   ttsVoices: [null, TTSVoice[]];
   openLink: [string, null];
   tts: [TTSRequest, null];
+  /** Throws if Apple translation is not available. */
+  appleTranslate: [string, string];
+  appleTranslatorAvailability: [null, AppleTranslatorAvailability];
+  /** Can only be requested in options page. Shows system sheet to download translation models. */
+  appleTranslatorDownload: [null, null];
 
   loadConfig: [null, StoredCompatConfiguration];
   saveConfig: [StoredConfig, void];

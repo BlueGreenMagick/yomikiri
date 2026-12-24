@@ -77,8 +77,18 @@ export class IosAppPlatform implements IPlatform {
     await sendMessage("tts", req);
   }
 
+  /**
+   * Tries Apple translation (iOS 26+) first.
+   * Falls back to Google Translate if it is not available or fails.
+   */
   async translate(text: string): Promise<TranslateResult> {
-    return getTranslation(text);
+    try {
+      const translated = await sendMessage("appleTranslate", text);
+      return { translated };
+    } catch (err) {
+      console.warn("Apple translation failed. Falling back to Google Translate.", err);
+    }
+    return await getTranslation(text);
   }
 
   /** Currently only works in options page */

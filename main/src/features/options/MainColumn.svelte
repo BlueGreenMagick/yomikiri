@@ -4,8 +4,9 @@
   import GroupAbout from "./groups/GroupAbout.svelte";
   import GroupAnki from "./groups/GroupAnki.svelte";
   import GroupAppearance from "./groups/GroupAppearance.svelte";
+  import GroupAppleTranslation from "./groups/GroupAppleTranslation.svelte";
+  import GroupChromeTranslation from "./groups/GroupChromeTranslation.svelte";
   import GroupDictionary from "./groups/GroupDictionary.svelte";
-  import GroupTranslation from "./groups/GroupTranslation.svelte";
 
   export let ctx: AppCtx<DesktopCtx | IosAppCtx | AndroidCtx>;
 </script>
@@ -17,7 +18,10 @@
     <GroupDictionary {ctx} />
   {/if}
   {#if ctx.platformType === "desktop" && PLATFORM === "chrome"}
-    <GroupTranslation {ctx} />
+    <GroupChromeTranslation {ctx} />
+  {/if}
+  {#if ctx.platformType === "iosapp"}
+    <GroupAppleTranslation />
   {/if}
   <GroupAbout {ctx} />
 </div>
