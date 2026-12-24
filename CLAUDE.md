@@ -111,7 +111,6 @@ These commands are defined in the directory's `mise.toml` file. The project uses
   - Don't edit the generated files directly.
 - Prefer failing fast and visibly when an unexpected error occurs. Do not silently recover in ways that may surprise the user or result in data loss.
 
-
 ### Rust
 
 - Numeric types: Use `i32` for integers and `f64` for floats by default. This provides consistency across the codebase and with other languages. Use another type only when there is a specific need, such as when it is critical for performance or memory use. Comment why.

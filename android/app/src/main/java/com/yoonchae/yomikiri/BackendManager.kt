@@ -49,9 +49,7 @@ class BackendManager(
         }
 }
 
-private suspend fun createBackend(
-    context: Context,
-): RustBackend {
+private suspend fun createBackend(context: Context): RustBackend {
     Log.d(TAG, "Create backend start")
     val dictFile = DictionaryManager.getFile(context)
     val backend = RustBackend(dictFile.absolutePath)

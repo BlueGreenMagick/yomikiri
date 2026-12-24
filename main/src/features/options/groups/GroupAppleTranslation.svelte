@@ -12,8 +12,8 @@
   let downloading = false;
   let downloadError = "";
 
-  $: downloadEnabled =
-    !downloading && (availability === "downloadable" || downloadError !== "");
+  $: downloadEnabled = !downloading &&
+    (availability === "downloadable" || downloadError !== "");
 
   async function updateAvailability() {
     availability = await appleTranslatorAvailability();

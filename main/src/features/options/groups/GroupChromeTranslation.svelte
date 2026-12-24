@@ -11,8 +11,7 @@
   let downloadProgress: number | null = null;
   let downloadError = "";
 
-  $: downloadEnabled =
-    downloadProgress === null &&
+  $: downloadEnabled = downloadProgress === null &&
     (availability === "downloadable" || downloadError !== "");
 
   async function updateAvailability() {
