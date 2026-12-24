@@ -7,6 +7,7 @@ monorepo_root = true
 config_roots = [
   "main",
   "android",
+  "safari",
   "extra/generate-license",
   "crates/*",
 ]

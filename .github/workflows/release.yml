@@ -87,15 +87,30 @@ jobs:
           retention-days: 7
 
   # Has access to signing secrets.
-  # Do not install or run project dependencies (npm, Cargo, Gradle) in this job.
+  # Only install the locked Fastlane bundle. Keep npm, Cargo and Gradle in the build job.
   release-ios:
     needs: build
     runs-on: macos-latest
     timeout-minutes: 45
     name: "Release iOS app"
+    env:
+      BUNDLE_FROZEN: "true"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          version: 2026.12.0
+          install: false
+          cache: false
+
+      - name: Install Ruby and locked Fastlane dependencies
+        working-directory: ./safari
+        run: |
+          mise install ruby
+          mise run --skip-tools bundle:install
 
       - name: Download unsigned iOS archive
         uses: actions/download-artifact@v4
@@ -173,7 +188,7 @@ jobs:
       - name: Upload iOS app to App Store Connect
         run: |
           ipa=("$RUNNER_TEMP/export/"*.ipa)
-          fastlane ios upload ipa:"${ipa[0]}"
+          mise run --skip-tools --skip-deps fastlane ios upload ipa:"${ipa[0]}"
         working-directory: ./safari
         env:
           FASTLANE_USER: ${{ secrets.APP_STORE_USERNAME }}

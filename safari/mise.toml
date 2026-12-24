@@ -1,0 +1,18 @@
+[tools]
+ruby = "3.3"
+
+[tasks."bundle:install"]
+run = "bundle install"
+
+[tasks.fastlane]
+depends = ["bundle:install"]
+run = "bundle exec fastlane"
+
+[tasks.check]
+run = "true"
+
+[tasks.lint]
+run = "true"
+
+[tasks.test]
+run = "true"

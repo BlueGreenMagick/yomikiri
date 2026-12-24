@@ -31,11 +31,11 @@ jobs:
           # Runs `mise install --monorepo`
           install: true
           cache: true
-          # Default key only hashes root config. Include tools of android subproject.
-          cache_key: "{{default}}-{{env.ANDROID_MISE_HASH}}"
+          # Default key only hashes root config. Include tools of subprojects.
+          cache_key: "{{default}}-{{env.SUBPROJECT_MISE_HASH}}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ANDROID_MISE_HASH: ${{ hashFiles('android/mise.toml') }}
+          SUBPROJECT_MISE_HASH: ${{ hashFiles('**/mise.toml') }}
 
       - name: Get pnpm store directory
         id: pnpm-store
