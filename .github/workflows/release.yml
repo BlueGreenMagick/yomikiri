@@ -12,7 +12,16 @@ env:
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
 jobs:
+  approval:
+    name: Approve release
+    runs-on: ubuntu-latest
+    # Set up to require approval from maintainer
+    environment: release-approval
+    steps:
+      - run: echo "Release approved for $GITHUB_REF_NAME"
+
   build:
+    needs: approval
     runs-on: macos-latest
     timeout-minutes: 45
     name: "Build release artifacts"
