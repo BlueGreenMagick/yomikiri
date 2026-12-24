@@ -99,6 +99,9 @@ jobs:
   # Only install the locked Fastlane bundle. Keep npm, Cargo and Gradle in the build job.
   release-ios:
     needs: build
+    # Environment that holds sensitive secrets.
+    # Only allowed to run on v* tag, which can only be pushed by trusted maintainer with ruleset
+    environment: release-ios
     runs-on: macos-latest
     timeout-minutes: 45
     name: "Release iOS app"
