@@ -4,7 +4,7 @@ apple_id(ENV['FASTLANE_USER'])
 
 itc_team_id(ENV['APP_STORE_ITC_TEAM_ID']) # App Store Connect Team ID
 
-team_id(ENV['APP_STORE_TEAM_ID'])
+team_id('KA5T86QNBS')
 
 # For more information about the Appfile, see:
 #     https://docs.fastlane.tools/advanced/#appfile
