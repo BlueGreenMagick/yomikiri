@@ -15,13 +15,13 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 ## iOS
 
-### ios beta
+### ios upload
 
 ```sh
-[bundle exec] fastlane ios beta
+[bundle exec] fastlane ios upload
 ```
 
-Push a new beta build to TestFlight
+Upload an exported IPA to App Store Connect. Example: `fastlane ios upload ipa:/path/to/Yomikiri.ipa`
 
 ### ios set_version
 

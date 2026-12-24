@@ -201,6 +201,7 @@
 		};
 		699B7D7E2A519B5B00E506F2 /* Run Script: Build Rust UniFFI */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
@@ -212,6 +213,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
+				"$(PROJECT_DIR)/rust/yomikiri_backend_uniffi.swift",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

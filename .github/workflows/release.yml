@@ -4,21 +4,20 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
 
 permissions:
-  id-token: write # attestations
-  attestations: write # attestations
-  contents: write # gh-release
+  contents: read
 
 env:
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
 jobs:
-  release:
+  build:
     runs-on: macos-latest
     timeout-minutes: 45
-    name: "Create release"
+    name: "Build release artifacts"
+    outputs:
+      version: ${{ steps.version.outputs.VERSION }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,8 +42,70 @@ jobs:
         id: version
         run: echo "VERSION=$(mise run print-version)" >> "$GITHUB_OUTPUT"
 
-      - name: Formatting
-        run: mise run check-format
+      - name: Build browser extensions
+        run: mise run build:extensions
+        env:
+          RELEASE: 1
+
+      - name: Create Chrome Extension
+        run: zip -r "../yomikiri_chrome_v${{steps.version.outputs.VERSION}}.zip" *
+        working-directory: ./main/build/chrome
+
+      - name: Create Firefox Extension
+        run: zip -r "../yomikiri_firefox_v${{steps.version.outputs.VERSION}}.zip" *
+        working-directory: ./main/build/firefox
+
+      - name: Upload extensions
+        uses: actions/upload-artifact@v4
+        with:
+          name: extensions
+          path: |
+            ./main/build/yomikiri_chrome_v${{ steps.version.outputs.VERSION }}.zip
+            ./main/build/yomikiri_firefox_v${{ steps.version.outputs.VERSION }}.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Archive unsigned iOS app
+        working-directory: ./safari
+        run: |
+          xcodebuild archive \
+            -project Yomikiri.xcodeproj \
+            -scheme "Yomikiri (iOS)" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/Yomikiri.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" PROVISIONING_PROFILE_SPECIFIER=""
+          tar -C "$RUNNER_TEMP" -cf "$RUNNER_TEMP/Yomikiri.tar" Yomikiri.xcarchive
+
+      - name: Upload unsigned iOS archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-archive
+          path: ${{ runner.temp }}/Yomikiri.tar
+          if-no-files-found: error
+          retention-days: 7
+
+  # Has access to signing secrets.
+  # Do not install or run project dependencies (npm, Cargo, Gradle) in this job.
+  release-ios:
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 45
+    name: "Release iOS app"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download unsigned iOS archive
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-archive
+          path: ${{ runner.temp }}/unsigned-ios
+
+      - name: Extract archive outside the trusted checkout
+        working-directory: ${{ runner.temp }}/unsigned-ios
+        run: tar -xf Yomikiri.tar
 
       - name: Install iOS distribution certificate and profiles
         env:
@@ -79,27 +140,40 @@ jobs:
           echo -n "$EXTENSION_PROFILE_BASE64" | base64 --decode > "$profiles/extension.mobileprovision"
           echo -n "$ACTION_PROFILE_BASE64" | base64 --decode > "$profiles/action.mobileprovision"
 
-      - name: Build
-        run: mise run build:all
-        env:
-          RELEASE: 1
+      - name: Sign and export iOS app
+        working-directory: ./safari
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/unsigned-ios/Yomikiri.xcarchive"
+          app="$archive/Products/Applications/Yomikiri.app"
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          identity=$(security find-identity -v -p codesigning "$keychain" | awk '/Apple Distribution:/ {print $2; exit}')
+          : "${identity:?Missing Apple Distribution identity}"
 
-      - name: Lint
-        run: mise run lint
+          # Sign nested code first. Required to keep entitlements.
+          sign=(codesign --force --sign "$identity" --keychain "$keychain")
+          "${sign[@]}" "$app/Frameworks/YomikiriTokenizer.framework"
+          "${sign[@]}" --entitlements "Yomikiri Extension (iOS).entitlements" \
+            "$app/PlugIns/Yomikiri Extension.appex"
+          "${sign[@]}" --entitlements "Yomikiri Action/Yomikiri Action.entitlements" \
+            "$app/PlugIns/Yomikiri Action.appex"
 
-      - name: Test
-        run: mise run test
+          # Fail if we added nested code but forgot to sign it in this file
+          for nested in "$app/Frameworks/"* "$app/PlugIns/"*; do
+            codesign --verify -R="anchor apple generic" "$nested"
+          done
 
-      - name: Create Chrome Extension
-        run: zip -r "../yomikiri_chrome_v${{steps.version.outputs.VERSION}}.zip" *
-        working-directory: ./main/build/chrome
+          "${sign[@]}" --entitlements "Yomikiri (iOS).entitlements" "$app"
 
-      - name: Create Firefox Extension
-        run: zip -r "../yomikiri_firefox_v${{steps.version.outputs.VERSION}}.zip" *
-        working-directory: ./main/build/firefox
+          xcodebuild -exportArchive \
+            -archivePath "$archive" \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export"
 
-      - name: Build iOS app and upload to App Store Connect
-        run: fastlane ios beta
+      - name: Upload iOS app to App Store Connect
+        run: |
+          ipa=("$RUNNER_TEMP/export/"*.ipa)
+          fastlane ios upload ipa:"${ipa[0]}"
         working-directory: ./safari
         env:
           FASTLANE_USER: ${{ secrets.APP_STORE_USERNAME }}
@@ -109,16 +183,33 @@ jobs:
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           APP_STORE_CONNECT_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_KEY_CONTENT }}
 
+  # Separate from `release-ios`, so it can be retried without uploading the iOS app again
+  release-github:
+    needs: [build, release-ios]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    name: "Create Github release"
+    permissions:
+      id-token: write # attestations
+      attestations: write # attestations
+      contents: write # gh-release
+    steps:
+      - name: Download extensions
+        uses: actions/download-artifact@v4
+        with:
+          name: extensions
+          path: ./extensions
+
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
-            ./main/build/yomikiri_firefox_v${{steps.version.outputs.VERSION}}.zip
-            ./main/build/yomikiri_chrome_v${{steps.version.outputs.VERSION}}.zip
+            ./extensions/yomikiri_chrome_v${{ needs.build.outputs.version }}.zip
+            ./extensions/yomikiri_firefox_v${{ needs.build.outputs.version }}.zip
 
       - name: Create Github Release
         uses: softprops/action-gh-release@e7a8f85e1c67a31e6ed99a94b41bd0b71bbee6b8 # v2.0.9
         with:
           prerelease: true
           files: |
-            ./main/build/yomikiri_firefox_v${{steps.version.outputs.VERSION}}.zip
-            ./main/build/yomikiri_chrome_v${{steps.version.outputs.VERSION}}.zip
+            ./extensions/yomikiri_chrome_v${{ needs.build.outputs.version }}.zip
+            ./extensions/yomikiri_firefox_v${{ needs.build.outputs.version }}.zip

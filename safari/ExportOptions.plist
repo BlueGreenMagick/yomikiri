@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>app-store-connect</string>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>teamID</key>
+    <string>KA5T86QNBS</string>
+    <key>manageAppVersionAndBuildNumber</key>
+    <false/>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.yoonchae.Yomikiri</key>
+        <string>match AppStore com.yoonchae.Yomikiri</string>
+        <key>com.yoonchae.Yomikiri.Extension</key>
+        <string>match AppStore com.yoonchae.Yomikiri.Extension</string>
+        <key>com.yoonchae.Yomikiri.Yomikiri-Action</key>
+        <string>match AppStore com.yoonchae.Yomikiri.Yomikiri-Action</string>
+    </dict>
+</dict>
+</plist>
