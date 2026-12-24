@@ -31,14 +31,6 @@ Push a new beta build to TestFlight
 
 Example: `fastlane set_version ver:0.3.1`
 
-### ios certificates
-
-```sh
-[bundle exec] fastlane ios certificates
-```
-
-Create or download Xcode signing certificates
-
 ----
 
 This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.

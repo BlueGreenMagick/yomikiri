@@ -3,7 +3,7 @@ name: Create Release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
   release:
     runs-on: macos-latest
     timeout-minutes: 45
-    name: 'Create release'
+    name: "Create release"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,6 +46,39 @@ jobs:
       - name: Formatting
         run: mise run check-format
 
+      - name: Install iOS distribution certificate and profiles
+        env:
+          DISTRIBUTION_CERTIFICATE_BASE64: ${{ secrets.DISTRIBUTION_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          APP_PROFILE_BASE64: ${{ secrets.APP_PROFILE_BASE64 }}
+          EXTENSION_PROFILE_BASE64: ${{ secrets.EXTENSION_PROFILE_BASE64 }}
+          ACTION_PROFILE_BASE64: ${{ secrets.ACTION_PROFILE_BASE64 }}
+        shell: bash
+        run: |
+          certificate="$RUNNER_TEMP/distribution.p12"
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -hex 32)"
+          echo "::add-mask::$password" # Add to Github CI automtaic log masking
+
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+
+          # import certificate to keychain
+          echo -n "$DISTRIBUTION_CERTIFICATE_BASE64" | base64 --decode > "$certificate"
+          security import "$certificate" -k "$keychain" -P "$P12_PASSWORD" \
+            -t cert -f pkcs12 -T /usr/bin/codesign >/dev/null
+          rm "$certificate"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain"
+
+          # Apply provisioning profiles
+          profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$profiles"
+          echo -n "$APP_PROFILE_BASE64" | base64 --decode > "$profiles/app.mobileprovision"
+          echo -n "$EXTENSION_PROFILE_BASE64" | base64 --decode > "$profiles/extension.mobileprovision"
+          echo -n "$ACTION_PROFILE_BASE64" | base64 --decode > "$profiles/action.mobileprovision"
+
       - name: Build
         run: mise run build:all
         env:
@@ -65,13 +98,10 @@ jobs:
         run: zip -r "../yomikiri_firefox_v${{steps.version.outputs.VERSION}}.zip" *
         working-directory: ./main/build/firefox
 
-      - name: Create iOS App & Upload to XCode Connect
+      - name: Build iOS app and upload to App Store Connect
         run: fastlane ios beta
         working-directory: ./safari
         env:
-          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
-          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
-          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
           FASTLANE_USER: ${{ secrets.APP_STORE_USERNAME }}
           APP_STORE_TEAM_ID: ${{ secrets.APP_STORE_TEAM_ID }}
           APP_STORE_ITC_TEAM_ID: ${{ secrets.APP_STORE_ITC_TEAM_ID }}

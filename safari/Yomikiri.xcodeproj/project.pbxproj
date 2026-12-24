@@ -839,10 +839,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "Yomikiri Action/Yomikiri Action.entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KA5T86QNBS;
+				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Yomikiri Action/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Yomikiri Action";
@@ -856,7 +855,6 @@
 				MARKETING_VERSION = 0.3.5;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.yoonchae.Yomikiri.Yomikiri-Action";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.yoonchae.Yomikiri.Yomikiri-Action";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1023,10 +1021,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "Yomikiri Extension (iOS).entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KA5T86QNBS;
+				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Yomikiri Extension";
@@ -1049,7 +1046,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonchae.Yomikiri.Extension;
 				PRODUCT_NAME = "Yomikiri Extension";
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.yoonchae.Yomikiri.Extension";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -1071,10 +1067,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Yomikiri (iOS).entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
-				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KA5T86QNBS;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Yomikiri;
@@ -1097,8 +1091,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonchae.Yomikiri;
 				PRODUCT_NAME = Yomikiri;
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match Development com.yoonchae.Yomikiri";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -1118,10 +1110,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = "Yomikiri (iOS).entitlements";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution";
 				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = KA5T86QNBS;
+				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "iOS (App)/Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Yomikiri;
@@ -1144,7 +1135,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonchae.Yomikiri;
 				PRODUCT_NAME = Yomikiri;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AppStore com.yoonchae.Yomikiri";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
