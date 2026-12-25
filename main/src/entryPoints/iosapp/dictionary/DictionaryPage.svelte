@@ -5,7 +5,6 @@
   import DictionaryView from "./DictionaryView.svelte";
 
   export let initialize: () => Promise<AppCtx<IosAppCtx>>;
-  export let context: "app" | "action";
   export let searchText = "";
 </script>
 
@@ -14,7 +13,7 @@
 {:then ctx}
   <PageSetup {ctx} />
   <div id="main">
-    <DictionaryView {ctx} {context} {searchText} />
+    <DictionaryView {ctx} {searchText} />
   </div>
 {/await}
 

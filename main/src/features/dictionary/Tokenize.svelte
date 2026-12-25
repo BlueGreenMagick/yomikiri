@@ -4,7 +4,6 @@
   import Utils from "@/features/utils";
   import { emptyTokenizeResult } from "@/platform/shared/backend";
   import type { TokenizeResult } from "@yomikiri/backend-bindings";
-  import TextButton from "../../features/components/TextButton.svelte";
   import type { AppCtx } from "../ctx";
   import DicEntriesView from "./DicEntriesView.svelte";
   import SentenceView from "./SentenceView.svelte";
@@ -13,7 +12,6 @@
 
   export let ctx: AppCtx;
   export let searchText = "";
-  export let showCloseButton = false;
   export let onShowAnkiPreview: (
     selectedEntry: SelectedEntryForAnki,
     tokenizeResult: TokenizeResult,
@@ -65,11 +63,6 @@
         <IconCloseCircle />
       </button>
     </div>
-    {#if showCloseButton}
-      <div class="close-button">
-        <TextButton label="Close" onClick={onClose} />
-      </div>
-    {/if}
   </div>
   {#if searchText !== ""}
     <div class="tokensview">
@@ -167,12 +160,6 @@
   }
   .icon-clear.hidden {
     visibility: hidden;
-  }
-
-  .close-button {
-    flex: 0 0 auto;
-    padding: 2px 8px;
-    font-size: 16px;
   }
 
   .tokensview {

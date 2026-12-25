@@ -20,10 +20,10 @@ async function initialize(): Promise<AppCtx<IosAppCtx>> {
 
 function createSvelte(): DictionaryPage {
   const params = new URLSearchParams(window.location.search);
-  const context = params.get("context") as "app" | "action";
+  const _context = params.get("context") as "app" | "action";
   const searchText = params.get("search") ?? "";
   return new DictionaryPage({
     target: document.body,
-    props: { initialize, context, searchText },
+    props: { initialize, searchText },
   });
 }

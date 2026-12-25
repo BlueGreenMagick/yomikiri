@@ -11,6 +11,9 @@ import UIKit
 import UniformTypeIdentifiers
 
 class ActionViewController: UIViewController {
+    // Match --background-alt (#f2f2f2) in main/src/global.css.
+    static let BACKGROUND_COLOR = Color(red: 0.95, green: 0.95, blue: 0.95)
+
     @IBOutlet var container: UIView!
 
     override func viewDidAppear(_ animated: Bool) {
@@ -20,6 +23,16 @@ class ActionViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         os_log("loading...")
+
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        navigationController?.navigationBar.overrideUserInterfaceStyle = .light
+        appearance.backgroundColor = UIColor(ActionViewController.BACKGROUND_COLOR)
+        appearance.shadowColor = .clear
+        navigationItem.standardAppearance = appearance
+        navigationItem.scrollEdgeAppearance = appearance
+        navigationItem.compactAppearance = appearance
+        navigationItem.compactScrollEdgeAppearance = appearance
 
         // this gets the incoming information from the share sheet
         guard let item = extensionContext?.inputItems.first as? NSExtensionItem else {

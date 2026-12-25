@@ -10,7 +10,6 @@
   import type { TokenizeResult } from "@yomikiri/backend-bindings";
 
   export let ctx: AppCtx<IosAppCtx>;
-  export let context: "app" | "action";
   export let searchText: string;
 
   let previewIsVisible = false;
@@ -49,7 +48,6 @@
     <Tokenize
       {ctx}
       bind:searchText
-      showCloseButton={context === "action"}
       {onShowAnkiPreview}
       onClose={async () => {
         await ctx.platform.closeWindow();
