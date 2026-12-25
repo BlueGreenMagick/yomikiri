@@ -58,9 +58,6 @@ export namespace RubyString {
   /**
    * Generate furigana from text and its reading.
    * Assumes `text` and `reading` is normalized
-   * Assumes `text` to not contain any regex special characters.
-   * (No JMDict entry forms contains regex special characters)
-   * Assumes `reading` to only contain hiragana and katakana
    *
    * Can match between hiragana and katakana. (e.g. 'あ' matches 'ア')
    */
