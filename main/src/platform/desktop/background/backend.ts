@@ -5,7 +5,7 @@ import { Backend as BackendWasm, dict_schema_ver } from "@yomikiri/yomikiri-back
 import { fetchDictionary, loadWasm } from "../fetch";
 import { Database, type FileName } from "./db";
 
-const JMDICT_URL = "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz";
+const JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz";
 const JMNEDICT_URL = "http://ftp.edrdg.org/pub/Nihongo/JMnedict.xml.gz";
 
 /**

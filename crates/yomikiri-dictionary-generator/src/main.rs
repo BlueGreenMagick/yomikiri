@@ -18,7 +18,7 @@ struct RawFileMeta {
 
 const JMDICT_FILE_META: RawFileMeta = RawFileMeta {
     source_filename: "JMDICT_e.gz",
-    source_url: "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    source_url: "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
     out_filename: "jmdict_english.xml",
 };
 

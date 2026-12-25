@@ -138,7 +138,7 @@ pub fn uniffi_download_jmdict(
     download_dictionary_xml(
         &dir,
         "JMdict_e.gz",
-        "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
+        "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
         etag.as_deref(),
     )
     .uniffi()
