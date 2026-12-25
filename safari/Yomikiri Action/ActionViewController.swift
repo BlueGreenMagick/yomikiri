@@ -96,6 +96,7 @@ class ActionViewController: UIViewController {
             contentView.view.topAnchor.constraint(equalTo: self.container.topAnchor),
             contentView.view.bottomAnchor.constraint(equalTo: self.container.bottomAnchor)
         ])
+        contentView.didMove(toParent: self)
     }
 
     private func makeMessageHandler() -> YomikiriWebView.ExtraMessageHandler {
