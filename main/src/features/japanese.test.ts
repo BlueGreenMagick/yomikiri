@@ -99,6 +99,31 @@ describe("RubyString", () => {
     expect(RubyString.toAnki(rubies)).toEqual("&lt;<b>本[ほん]</b>");
   });
 
+  test("to Anki does not add leading space inside cloze", () => {
+    const cat = { base: "猫", ruby: "ねこ" };
+    const white = [{ base: "白", ruby: "しろ" }, { base: "い" }];
+
+    expect(RubyString.toAnki([{ base: "{{c1::" }, cat, { base: "}}" }]))
+      .toEqual("{{c1::猫[ねこ]}}");
+    expect(RubyString.toAnki([{ base: "{{c1::" }, cat, { base: "::ねこ}}" }]))
+      .toEqual("{{c1::猫[ねこ]::ねこ}}");
+    expect(
+      RubyString.toAnki([{ base: "{{c1::" }, ...white, { base: "{{c2::" }, cat, { base: "}}}}" }]),
+    ).toEqual("{{c1::白[しろ]い{{c2::猫[ねこ]}}}}");
+    expect(RubyString.toAnki([{ base: "{{c1,2,3::" }, cat, { base: "}}" }]))
+      .toEqual("{{c1,2,3::猫[ねこ]}}");
+  });
+
+  test("to Anki does not add space after cloze", () => {
+    const he = { base: "彼", ruby: "かれ" };
+    const student = { base: "学生", ruby: "がくせい" };
+
+    expect(RubyString.toAnki([he, { base: "{{c1::" }, { base: "が" }, { base: "}}" }, student]))
+      .toEqual("彼[かれ]{{c1::が}}学生[がくせい]");
+    // not a cloze
+    expect(RubyString.toAnki([{ base: "{{が}}" }, student])).toEqual("{{が}} 学生[がくせい]");
+  });
+
   test("to HTML", () => {
     let rubies: RubyString;
     rubies = [{ base: "読", ruby: "よ" }, { base: "む" }];

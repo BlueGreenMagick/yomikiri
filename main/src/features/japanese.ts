@@ -47,6 +47,18 @@ const RE_KANJI_SEGMENT_SPLIT = new RegExp(
   "g",
 );
 
+/**
+ * Text after which Anki furigana doesn't need a separating space:
+ * an HTML tag, or a cloze opening (`{{c1::`, `{{c1,2::`) or closing (`}}`)
+ * which Anki replaces with an HTML tag.
+ *
+ * `}}` without a preceding cloze opening is plain text.
+ *
+ * There's a known edge case when there's multiple cloze closing syntax
+ * `{{c1::A}}B}}漢字[かんじ]`
+ */
+const RE_ANKI_FURIGANA_BOUNDARY = /(?:>|\{\{c[\d,]+::(?:[\s\S]*\}\})?)$/;
+
 export namespace RubyString {
   // Some words are longer in kanji
   // https://japanese.stackexchange.com/questions/61993/are-there-any-words-that-are-longer-in-kanji-than-in-hiragana
@@ -128,7 +140,7 @@ export namespace RubyString {
       if (unit.ruby === undefined) {
         ankiString += unit.base;
       } else {
-        if (ankiString !== "" && !ankiString.endsWith(">")) {
+        if (ankiString !== "" && !RE_ANKI_FURIGANA_BOUNDARY.test(ankiString)) {
           ankiString += " ";
         }
         ankiString += unit.base;

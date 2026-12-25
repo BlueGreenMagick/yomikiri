@@ -578,7 +578,7 @@ exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold) (kana)'
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold)' 1`] = `"<b>図書</b>&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1:: 図書[としょ]}}&lt;-&gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1::図書[としょ]}}&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::<ruby>図書<rt>としょ</rt></ruby>}}&lt;-&gt;"`;
 
@@ -1020,7 +1020,7 @@ exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold) (kana)' 
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold)' 1`] = `"彼<b>が</b>学生"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-anki)' 1`] = `"彼[かれ]{{c1::が}} 学生[がくせい]"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-anki)' 1`] = `"彼[かれ]{{c1::が}}学生[がくせい]"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-html)' 1`] = `"<ruby>彼<rt>かれ</rt></ruby>{{c1::が}}<ruby>学生<rt>がくせい</rt></ruby>"`;
 
@@ -1376,7 +1376,7 @@ exports[`'春の茶が飲＄みたいです' > 'sentence (bold) (kana)' 1`] = `"
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (bold)' 1`] = `"春の茶が<b>飲みたいです</b>"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が{{c1:: 飲[の]みたいです}}"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が{{c1::飲[の]みたいです}}"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-html)' 1`] = `"<ruby>春<rt>はる</rt></ruby>の<ruby>茶<rt>ちゃ</rt></ruby>が{{c1::<ruby>飲<rt>の</rt></ruby>みたいです}}"`;
 
@@ -1726,7 +1726,7 @@ exports[`'＄読みたい' > 'sentence (bold) (kana)' 1`] = `"<b>よみたい</b
 
 exports[`'＄読みたい' > 'sentence (bold)' 1`] = `"<b>読みたい</b>"`;
 
-exports[`'＄読みたい' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1:: 読[よ]みたい}}"`;
+exports[`'＄読みたい' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1::読[よ]みたい}}"`;
 
 exports[`'＄読みたい' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::<ruby>読<rt>よ</rt></ruby>みたい}}"`;
 
