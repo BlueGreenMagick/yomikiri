@@ -89,17 +89,39 @@ describe("RubyString", () => {
     expect(RubyString.toAnki(rubies)).toEqual("本[ほん] 屋[や]");
   });
 
+  test("to Anki keeps existing HTML", () => {
+    const rubies = [
+      { base: "&lt;" },
+      { base: "<b>" },
+      { base: "本", ruby: "ほん" },
+      { base: "</b>" },
+    ];
+    expect(RubyString.toAnki(rubies)).toEqual("&lt;<b>本[ほん]</b>");
+  });
+
   test("to HTML", () => {
     let rubies: RubyString;
     rubies = [{ base: "読", ruby: "よ" }, { base: "む" }];
     expect(RubyString.toHtml(rubies)).toEqual("<ruby>読<rt>よ</rt></ruby>む");
     rubies = [
       { base: "本", ruby: "ほん" },
-      { base: "<" },
-      { base: "話", ruby: "<" },
+      { base: "の" },
+      { base: "話", ruby: "はなし" },
     ];
     expect(RubyString.toHtml(rubies)).toEqual(
-      "<ruby>本<rt>ほん</rt></ruby>&lt;<ruby>話<rt>&lt;</rt></ruby>",
+      "<ruby>本<rt>ほん</rt></ruby>の<ruby>話<rt>はなし</rt></ruby>",
+    );
+  });
+
+  test("to HTML keeps existing HTML", () => {
+    const rubies = [
+      { base: "&lt;" },
+      { base: "<b>" },
+      { base: "本", ruby: "<i>ほん</i>" },
+      { base: "</b>" },
+    ];
+    expect(RubyString.toHtml(rubies)).toEqual(
+      "&lt;<b><ruby>本<rt><i>ほん</i></rt></ruby></b>",
     );
   });
 });

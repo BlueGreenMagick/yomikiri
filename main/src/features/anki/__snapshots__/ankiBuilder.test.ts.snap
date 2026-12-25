@@ -348,7 +348,7 @@ exports[`'$なかなかに強いです' > 'meaning' 1`] = `
 
 exports[`'$なかなかに強いです' > 'sentence (bold) (furigana-anki)' 1`] = `"<b>なかなか</b>に 強[つよ]いです"`;
 
-exports[`'$なかなかに強いです' > 'sentence (bold) (furigana-html)' 1`] = `"<b>なかなか</b>に&lt;ruby&gt;強&lt;rt&gt;つよ&lt;/rt&gt;&lt;/ruby&gt;いです"`;
+exports[`'$なかなかに強いです' > 'sentence (bold) (furigana-html)' 1`] = `"<b>なかなか</b>に<ruby>強<rt>つよ</rt></ruby>いです"`;
 
 exports[`'$なかなかに強いです' > 'sentence (bold) (kana)' 1`] = `"<b>なかなか</b>につよいです"`;
 
@@ -356,7 +356,7 @@ exports[`'$なかなかに強いです' > 'sentence (bold)' 1`] = `"<b>なかな
 
 exports[`'$なかなかに強いです' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1::なかなか}}に 強[つよ]いです"`;
 
-exports[`'$なかなかに強いです' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::なかなか}}に&lt;ruby&gt;強&lt;rt&gt;つよ&lt;/rt&gt;&lt;/ruby&gt;いです"`;
+exports[`'$なかなかに強いです' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::なかなか}}に<ruby>強<rt>つよ</rt></ruby>いです"`;
 
 exports[`'$なかなかに強いです' > 'sentence (cloze) (kana)' 1`] = `"{{c1::なかなか}}につよいです"`;
 
@@ -364,13 +364,13 @@ exports[`'$なかなかに強いです' > 'sentence (cloze)' 1`] = `"{{c1::な�
 
 exports[`'$なかなかに強いです' > 'sentence (furigana-anki)' 1`] = `"なかなかに 強[つよ]いです"`;
 
-exports[`'$なかなかに強いです' > 'sentence (furigana-html)' 1`] = `"なかなかに&lt;ruby&gt;強&lt;rt&gt;つよ&lt;/rt&gt;&lt;/ruby&gt;いです"`;
+exports[`'$なかなかに強いです' > 'sentence (furigana-html)' 1`] = `"なかなかに<ruby>強<rt>つよ</rt></ruby>いです"`;
 
 exports[`'$なかなかに強いです' > 'sentence (kana)' 1`] = `"なかなかにつよいです"`;
 
 exports[`'$なかなかに強いです' > 'sentence (span) (furigana-anki)' 1`] = `"<span class="yomi-word">なかなか</span>に 強[つよ]いです"`;
 
-exports[`'$なかなかに強いです' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word">なかなか</span>に&lt;ruby&gt;強&lt;rt&gt;つよ&lt;/rt&gt;&lt;/ruby&gt;いです"`;
+exports[`'$なかなかに強いです' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word">なかなか</span>に<ruby>強<rt>つよ</rt></ruby>いです"`;
 
 exports[`'$なかなかに強いです' > 'sentence (span) (kana)' 1`] = `"<span class="yomi-word">なかなか</span>につよいです"`;
 
@@ -572,15 +572,15 @@ exports[`'Special character is escaped: 図＄書<->' > 'meaning' 1`] = `
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold) (furigana-anki)' 1`] = `"<b>図書[としょ]</b>&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold) (furigana-html)' 1`] = `"<b>&lt;ruby&gt;図書&lt;rt&gt;としょ&lt;/rt&gt;&lt;/ruby&gt;</b>&amp;lt;-&amp;gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold) (furigana-html)' 1`] = `"<b><ruby>図書<rt>としょ</rt></ruby></b>&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold) (kana)' 1`] = `"<b>としょ</b>&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (bold)' 1`] = `"<b>図書</b>&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1::図書[としょ]}}&lt;-&gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1:: 図書[としょ]}}&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::&lt;ruby&gt;図書&lt;rt&gt;としょ&lt;/rt&gt;&lt;/ruby&gt;}}&amp;lt;-&amp;gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::<ruby>図書<rt>としょ</rt></ruby>}}&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze) (kana)' 1`] = `"{{c1::としょ}}&lt;-&gt;"`;
 
@@ -588,13 +588,13 @@ exports[`'Special character is escaped: 図＄書<->' > 'sentence (cloze)' 1`] =
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (furigana-anki)' 1`] = `"図書[としょ]&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (furigana-html)' 1`] = `"&lt;ruby&gt;図書&lt;rt&gt;としょ&lt;/rt&gt;&lt;/ruby&gt;&amp;lt;-&amp;gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (furigana-html)' 1`] = `"<ruby>図書<rt>としょ</rt></ruby>&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (kana)' 1`] = `"としょ&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (span) (furigana-anki)' 1`] = `"<span class="yomi-word">図書[としょ]</span>&lt;-&gt;"`;
 
-exports[`'Special character is escaped: 図＄書<->' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word">&lt;ruby&gt;図書&lt;rt&gt;としょ&lt;/rt&gt;&lt;/ruby&gt;</span>&amp;lt;-&amp;gt;"`;
+exports[`'Special character is escaped: 図＄書<->' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word"><ruby>図書<rt>としょ</rt></ruby></span>&lt;-&gt;"`;
 
 exports[`'Special character is escaped: 図＄書<->' > 'sentence (span) (kana)' 1`] = `"<span class="yomi-word">としょ</span>&lt;-&gt;"`;
 
@@ -1014,29 +1014,29 @@ exports[`'Unicode normalization: 彼か＄゙学生' > 'meaning' 1`] = `
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold) (furigana-anki)' 1`] = `"彼[かれ]<b>が</b>学生[がくせい]"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold) (furigana-html)' 1`] = `"&lt;ruby&gt;彼&lt;rt&gt;かれ&lt;/rt&gt;&lt;/ruby&gt;<b>が</b>&lt;ruby&gt;学生&lt;rt&gt;がくせい&lt;/rt&gt;&lt;/ruby&gt;"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold) (furigana-html)' 1`] = `"<ruby>彼<rt>かれ</rt></ruby><b>が</b><ruby>学生<rt>がくせい</rt></ruby>"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold) (kana)' 1`] = `"かれ<b>が</b>がくせい"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (bold)' 1`] = `"彼<b>が</b>学生"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-anki)' 1`] = `"彼[かれ]{{c1::が}}学生[がくせい]"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-anki)' 1`] = `"彼[かれ]{{c1::が}} 学生[がくせい]"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-html)' 1`] = `"&lt;ruby&gt;彼&lt;rt&gt;かれ&lt;/rt&gt;&lt;/ruby&gt;{{c1::が}}&lt;ruby&gt;学生&lt;rt&gt;がくせい&lt;/rt&gt;&lt;/ruby&gt;"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (furigana-html)' 1`] = `"<ruby>彼<rt>かれ</rt></ruby>{{c1::が}}<ruby>学生<rt>がくせい</rt></ruby>"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze) (kana)' 1`] = `"かれ{{c1::が}}がくせい"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (cloze)' 1`] = `"彼{{c1::が}}学生"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (furigana-anki)' 1`] = `"彼[かれ]が学生[がくせい]"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (furigana-anki)' 1`] = `"彼[かれ]が 学生[がくせい]"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (furigana-html)' 1`] = `"&lt;ruby&gt;彼&lt;rt&gt;かれ&lt;/rt&gt;&lt;/ruby&gt;が&lt;ruby&gt;学生&lt;rt&gt;がくせい&lt;/rt&gt;&lt;/ruby&gt;"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (furigana-html)' 1`] = `"<ruby>彼<rt>かれ</rt></ruby>が<ruby>学生<rt>がくせい</rt></ruby>"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (kana)' 1`] = `"かれががくせい"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (span) (furigana-anki)' 1`] = `"彼[かれ]<span class="yomi-word">が</span>学生[がくせい]"`;
 
-exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (span) (furigana-html)' 1`] = `"&lt;ruby&gt;彼&lt;rt&gt;かれ&lt;/rt&gt;&lt;/ruby&gt;<span class="yomi-word">が</span>&lt;ruby&gt;学生&lt;rt&gt;がくせい&lt;/rt&gt;&lt;/ruby&gt;"`;
+exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (span) (furigana-html)' 1`] = `"<ruby>彼<rt>かれ</rt></ruby><span class="yomi-word">が</span><ruby>学生<rt>がくせい</rt></ruby>"`;
 
 exports[`'Unicode normalization: 彼か＄゙学生' > 'sentence (span) (kana)' 1`] = `"かれ<span class="yomi-word">が</span>がくせい"`;
 
@@ -1370,29 +1370,29 @@ exports[`'春の茶が飲＄みたいです' > 'meaning' 1`] = `
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (bold) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が<b>飲[の]みたいです</b>"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (bold) (furigana-html)' 1`] = `"&lt;ruby&gt;春&lt;rt&gt;はる&lt;/rt&gt;&lt;/ruby&gt;の&lt;ruby&gt;茶&lt;rt&gt;ちゃ&lt;/rt&gt;&lt;/ruby&gt;が<b>&lt;ruby&gt;飲&lt;rt&gt;の&lt;/rt&gt;&lt;/ruby&gt;みたいです</b>"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (bold) (furigana-html)' 1`] = `"<ruby>春<rt>はる</rt></ruby>の<ruby>茶<rt>ちゃ</rt></ruby>が<b><ruby>飲<rt>の</rt></ruby>みたいです</b>"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (bold) (kana)' 1`] = `"はるのちゃが<b>のみたいです</b>"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (bold)' 1`] = `"春の茶が<b>飲みたいです</b>"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が{{c1::飲[の]みたいです}}"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が{{c1:: 飲[の]みたいです}}"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-html)' 1`] = `"&lt;ruby&gt;春&lt;rt&gt;はる&lt;/rt&gt;&lt;/ruby&gt;の&lt;ruby&gt;茶&lt;rt&gt;ちゃ&lt;/rt&gt;&lt;/ruby&gt;が{{c1::&lt;ruby&gt;飲&lt;rt&gt;の&lt;/rt&gt;&lt;/ruby&gt;みたいです}}"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (furigana-html)' 1`] = `"<ruby>春<rt>はる</rt></ruby>の<ruby>茶<rt>ちゃ</rt></ruby>が{{c1::<ruby>飲<rt>の</rt></ruby>みたいです}}"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (cloze) (kana)' 1`] = `"はるのちゃが{{c1::のみたいです}}"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (cloze)' 1`] = `"春の茶が{{c1::飲みたいです}}"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が飲[の]みたいです"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が 飲[の]みたいです"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (furigana-html)' 1`] = `"&lt;ruby&gt;春&lt;rt&gt;はる&lt;/rt&gt;&lt;/ruby&gt;の&lt;ruby&gt;茶&lt;rt&gt;ちゃ&lt;/rt&gt;&lt;/ruby&gt;が&lt;ruby&gt;飲&lt;rt&gt;の&lt;/rt&gt;&lt;/ruby&gt;みたいです"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (furigana-html)' 1`] = `"<ruby>春<rt>はる</rt></ruby>の<ruby>茶<rt>ちゃ</rt></ruby>が<ruby>飲<rt>の</rt></ruby>みたいです"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (kana)' 1`] = `"はるのちゃがのみたいです"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (span) (furigana-anki)' 1`] = `"春[はる]の 茶[ちゃ]が<span class="yomi-word">飲[の]みたいです</span>"`;
 
-exports[`'春の茶が飲＄みたいです' > 'sentence (span) (furigana-html)' 1`] = `"&lt;ruby&gt;春&lt;rt&gt;はる&lt;/rt&gt;&lt;/ruby&gt;の&lt;ruby&gt;茶&lt;rt&gt;ちゃ&lt;/rt&gt;&lt;/ruby&gt;が<span class="yomi-word">&lt;ruby&gt;飲&lt;rt&gt;の&lt;/rt&gt;&lt;/ruby&gt;みたいです</span>"`;
+exports[`'春の茶が飲＄みたいです' > 'sentence (span) (furigana-html)' 1`] = `"<ruby>春<rt>はる</rt></ruby>の<ruby>茶<rt>ちゃ</rt></ruby>が<span class="yomi-word"><ruby>飲<rt>の</rt></ruby>みたいです</span>"`;
 
 exports[`'春の茶が飲＄みたいです' > 'sentence (span) (kana)' 1`] = `"はるのちゃが<span class="yomi-word">のみたいです</span>"`;
 
@@ -1720,15 +1720,15 @@ exports[`'＄読みたい' > 'meaning' 1`] = `
 
 exports[`'＄読みたい' > 'sentence (bold) (furigana-anki)' 1`] = `"<b>読[よ]みたい</b>"`;
 
-exports[`'＄読みたい' > 'sentence (bold) (furigana-html)' 1`] = `"<b>&lt;ruby&gt;読&lt;rt&gt;よ&lt;/rt&gt;&lt;/ruby&gt;みたい</b>"`;
+exports[`'＄読みたい' > 'sentence (bold) (furigana-html)' 1`] = `"<b><ruby>読<rt>よ</rt></ruby>みたい</b>"`;
 
 exports[`'＄読みたい' > 'sentence (bold) (kana)' 1`] = `"<b>よみたい</b>"`;
 
 exports[`'＄読みたい' > 'sentence (bold)' 1`] = `"<b>読みたい</b>"`;
 
-exports[`'＄読みたい' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1::読[よ]みたい}}"`;
+exports[`'＄読みたい' > 'sentence (cloze) (furigana-anki)' 1`] = `"{{c1:: 読[よ]みたい}}"`;
 
-exports[`'＄読みたい' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::&lt;ruby&gt;読&lt;rt&gt;よ&lt;/rt&gt;&lt;/ruby&gt;みたい}}"`;
+exports[`'＄読みたい' > 'sentence (cloze) (furigana-html)' 1`] = `"{{c1::<ruby>読<rt>よ</rt></ruby>みたい}}"`;
 
 exports[`'＄読みたい' > 'sentence (cloze) (kana)' 1`] = `"{{c1::よみたい}}"`;
 
@@ -1736,13 +1736,13 @@ exports[`'＄読みたい' > 'sentence (cloze)' 1`] = `"{{c1::読みたい}}"`;
 
 exports[`'＄読みたい' > 'sentence (furigana-anki)' 1`] = `"読[よ]みたい"`;
 
-exports[`'＄読みたい' > 'sentence (furigana-html)' 1`] = `"&lt;ruby&gt;読&lt;rt&gt;よ&lt;/rt&gt;&lt;/ruby&gt;みたい"`;
+exports[`'＄読みたい' > 'sentence (furigana-html)' 1`] = `"<ruby>読<rt>よ</rt></ruby>みたい"`;
 
 exports[`'＄読みたい' > 'sentence (kana)' 1`] = `"よみたい"`;
 
 exports[`'＄読みたい' > 'sentence (span) (furigana-anki)' 1`] = `"<span class="yomi-word">読[よ]みたい</span>"`;
 
-exports[`'＄読みたい' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word">&lt;ruby&gt;読&lt;rt&gt;よ&lt;/rt&gt;&lt;/ruby&gt;みたい</span>"`;
+exports[`'＄読みたい' > 'sentence (span) (furigana-html)' 1`] = `"<span class="yomi-word"><ruby>読<rt>よ</rt></ruby>みたい</span>"`;
 
 exports[`'＄読みたい' > 'sentence (span) (kana)' 1`] = `"<span class="yomi-word">よみたい</span>"`;
 

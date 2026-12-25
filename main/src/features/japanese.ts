@@ -120,7 +120,11 @@ export namespace RubyString {
     return RubyString.generate(token.text, token.reading);
   }
 
-  /** Ruby string in Anki furigana style `漢字[かんじ]`*/
+  /**
+   * Ruby string in Anki furigana style `漢字[かんじ]`
+   *
+   * `base` and `ruby` are treated as HTML. Escape them if they are plain text.
+   */
   export function toAnki(rubyString: RubyString): string {
     let ankiString = "";
     for (const unit of rubyString) {
@@ -139,16 +143,18 @@ export namespace RubyString {
     return ankiString;
   }
 
-  /** Ruby string in HTML: `<ruby>漢字<rt>かんじ</rt></ruby>`*/
+  /**
+   * Ruby string in HTML: `<ruby>漢字<rt>かんじ</rt></ruby>`
+   *
+   * `base` and `ruby` are treated as HTML. Escape them if they are plain text.
+   */
   export function toHtml(rubyString: RubyString): string {
     let html = "";
     for (const unit of rubyString) {
       if (unit.ruby === undefined) {
-        html += Utils.escapeHTML(unit.base);
+        html += unit.base;
       } else {
-        const base = Utils.escapeHTML(unit.base);
-        const ruby = Utils.escapeHTML(unit.ruby);
-        html += `<ruby>${base}<rt>${ruby}</rt></ruby>`;
+        html += `<ruby>${unit.base}<rt>${unit.ruby}</rt></ruby>`;
       }
     }
     return html;

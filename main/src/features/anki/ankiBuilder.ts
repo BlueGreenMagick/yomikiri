@@ -347,52 +347,42 @@ addBuilder("sentence", (opts, data) => {
     rubiesToString = RubyString.toAnki;
   }
 
+  // RubyString formatters treat text as HTML
   let getText: (token: Token) => RubyString;
   if (optStyle === "basic") {
-    getText = (token) => RubyString.generate(token.text);
+    getText = (token) => RubyString.generate(escapeHTML(token.text));
   } else if (optStyle === "furigana-anki" || optStyle === "furigana-html") {
-    getText = (token) => RubyString.generate(token.text, token.reading);
+    getText = (token) => RubyString.generate(escapeHTML(token.text), escapeHTML(token.reading));
   } else if (optStyle === "kana-only") {
-    getText = (token) => RubyString.generate(token.reading);
+    getText = (token) => RubyString.generate(escapeHTML(token.reading));
   } else {
     throw new YomikiriError(
       `Invalid Anki template field option value for 'style': '${optStyle}`,
     );
   }
 
-  let wrapWord: (word: string) => string;
+  let wrapWord: (word: RubyString) => RubyString;
   if (optWord === "none") {
     wrapWord = (word) => word;
   } else if (optWord === "bold") {
-    wrapWord = (word) => `<b>${word}</b>`;
+    wrapWord = (word) => [{ base: "<b>" }, ...word, { base: "</b>" }];
   } else if (optWord === "cloze") {
-    wrapWord = (word) => `{{c1::${word}}}`;
+    wrapWord = (word) => [{ base: "{{c1::" }, ...word, { base: "}}" }];
   } else if (optWord === "span") {
-    wrapWord = (word) => `<span class="yomi-word">${word}</span>`;
+    wrapWord = (word) => [{ base: "<span class=\"yomi-word\">" }, ...word, { base: "</span>" }];
   } else {
     throw new YomikiriError(
       `Invalid Anki template field option value for 'word': '${optWord}`,
     );
   }
 
-  let rubies: RubyString = [];
-  for (let i = 0; i < tokenized.tokenIdx; i++) {
-    rubies.push(...getText(tokens[i]));
-  }
-  const pre = Utils.escapeHTML(rubiesToString(rubies));
-
-  const tokenRuby = getText(wordToken);
-  const wordString = Utils.escapeHTML(rubiesToString(tokenRuby));
-  const mid = wrapWord(wordString);
-
-  rubies = [];
-  for (let i = tokenized.tokenIdx + 1; i < tokens.length; i++) {
-    rubies.push(...getText(tokens[i]));
-  }
-  const suf = Utils.escapeHTML(rubiesToString(rubies));
-
-  const sentence = pre + mid + suf;
-  return sentence.trim();
+  // Convert the whole sentence at once, as furigana spacing depends on the preceding text
+  const rubies: RubyString = [
+    ...tokens.slice(0, tokenized.tokenIdx).flatMap(getText),
+    ...wrapWord(getText(wordToken)),
+    ...tokens.slice(tokenized.tokenIdx + 1).flatMap(getText),
+  ];
+  return rubiesToString(rubies).trim();
 });
 
 addBuilder("translated-sentence", (_opts, data, ctx) => {
