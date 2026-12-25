@@ -24,7 +24,7 @@ const JMDICT_FILE_META: RawFileMeta = RawFileMeta {
 
 const JMNEDICT_FILE_META: RawFileMeta = RawFileMeta {
     source_filename: "JMnedict.xml.gz",
-    source_url: "http://ftp.edrdg.org/pub/Nihongo/JMnedict.xml.gz",
+    source_url: "https://www.edrdg.org/pub/Nihongo/JMnedict.xml.gz",
     out_filename: "jmnedict.xml",
 };
 

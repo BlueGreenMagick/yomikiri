@@ -6,7 +6,7 @@ import { fetchDictionary, loadWasm } from "../fetch";
 import { Database, type FileName } from "./db";
 
 const JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz";
-const JMNEDICT_URL = "http://ftp.edrdg.org/pub/Nihongo/JMnedict.xml.gz";
+const JMNEDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMnedict.xml.gz";
 
 /**
  * Must be initialized synchronously on background page load,
