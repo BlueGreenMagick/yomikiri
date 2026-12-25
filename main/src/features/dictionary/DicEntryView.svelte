@@ -31,6 +31,8 @@
   }
 
   $: mainFormRuby = generateMainFormRuby(entry);
+  // `$selectedMeaning` is shared by all entries in the list
+  $: selected = $selectedMeaning?.entry === entry.entry ? $selectedMeaning : undefined;
 </script>
 
 <div class="entryView">
@@ -42,11 +44,11 @@
       {#if $ankiEnabledConfig && entry.type === "word"}
         <IconedButton
           size="2rem"
-          highlight={$selectedMeaning?.entry === entry.entry}
+          highlight={selected !== undefined}
           on:click={() => {
             onSelectEntryForAnki({
               entry: entry.entry,
-              selected: $selectedMeaning ?? undefined,
+              selected,
             });
           }}
         >
