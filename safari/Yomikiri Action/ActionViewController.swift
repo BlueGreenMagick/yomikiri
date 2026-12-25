@@ -26,9 +26,11 @@ class ActionViewController: UIViewController {
         super.viewDidLoad()
         os_log("loading...")
 
+        // The web page only has light colors.
+        navigationController?.overrideUserInterfaceStyle = .light
+
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        navigationController?.navigationBar.overrideUserInterfaceStyle = .light
         appearance.backgroundColor = UIColor(ActionViewController.BACKGROUND_COLOR)
         appearance.shadowColor = .clear
         navigationItem.standardAppearance = appearance
