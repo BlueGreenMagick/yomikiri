@@ -96,12 +96,12 @@ export class DesktopBackendBackground {
     console.log("Saving downloaded file");
     const etag = resp.headers.get("ETag");
     // remove previous etag until file is written to idb
-    await removeStorage("dict.jmdict.etag");
+    await removeStorage(etag_key);
     const buffer = await resp.arrayBuffer();
     const content = new Uint8Array(buffer);
     await db.files.writeFile(filename, content);
     if (etag !== null) {
-      await setStorage("dict.jmdict.etag", etag);
+      await setStorage(etag_key, etag);
     }
     return content;
   }
