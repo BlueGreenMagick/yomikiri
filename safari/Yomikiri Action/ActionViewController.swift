@@ -81,9 +81,10 @@ class ActionViewController: UIViewController {
                     self.done()
                     return Optional.some(nil)
                 case "openLink":
-                    guard let urlString = request as? String else {
+                    guard let request = request as? String else {
                         throw "'openLink' url is not string"
                     }
+                    let urlString: String = try jsonDeserialize(json: request)
                     guard let url = URL(string: urlString) else {
                         throw "'openLink' url is not valid: \(urlString)"
                     }
