@@ -146,14 +146,14 @@ addBuilder("word", (opts, data) => {
 
   let word: string;
   let reading: string;
-  if (opts.form === "as-is") {
+  if (data.tokenized.tokenIdx === -1 || opts.form === "main-dict-form") {
+    word = getWordEntryMainForm(data.entry);
+    reading = getReadingForForm(data.entry, word, false).reading;
+  } else if (opts.form === "as-is") {
     word = token.text;
     reading = token.reading;
   } else if (opts.form === "dict-form") {
     word = token.base;
-    reading = getReadingForForm(data.entry, word, false).reading;
-  } else if (opts.form === "main-dict-form") {
-    word = getWordEntryMainForm(data.entry);
     reading = getReadingForForm(data.entry, word, false).reading;
   } else {
     throw new YomikiriError(
@@ -334,9 +334,7 @@ addBuilder("meaning", (opts, data) => {
 });
 
 addBuilder("sentence", (opts, data) => {
-  const tokenized = data.tokenized;
-  const tokens = tokenized.tokens;
-  const wordToken = tokens[tokenized.tokenIdx];
+  const { tokens, tokenIdx } = data.tokenized;
   const optStyle = opts.style;
   const optWord = opts.word;
 
@@ -377,15 +375,15 @@ addBuilder("sentence", (opts, data) => {
   }
 
   // Convert the whole sentence at once, as furigana spacing depends on the preceding text
-  const rubies: RubyString = [
-    ...tokens.slice(0, tokenized.tokenIdx).flatMap(getText),
-    ...wrapWord(getText(wordToken)),
-    ...tokens.slice(tokenized.tokenIdx + 1).flatMap(getText),
-  ];
+  const rubies: RubyString = tokens.flatMap((token, idx) => {
+    const text = getText(token);
+    return idx === tokenIdx ? wrapWord(text) : text;
+  });
   return rubiesToString(rubies).trim();
 });
 
 addBuilder("translated-sentence", (_opts, data, ctx) => {
+  if (data.sentence === "") return "";
   const translatePromise = ctx.platform.translate(data.sentence);
   return new Utils.ProgressTask(
     "Translating Sentence...",
