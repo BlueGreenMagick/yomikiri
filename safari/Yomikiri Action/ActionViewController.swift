@@ -16,6 +16,8 @@ class ActionViewController: UIViewController {
 
     @IBOutlet var container: UIView!
 
+    private var didStartLoading = false
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
     }
@@ -33,6 +35,14 @@ class ActionViewController: UIViewController {
         navigationItem.scrollEdgeAppearance = appearance
         navigationItem.compactAppearance = appearance
         navigationItem.compactScrollEdgeAppearance = appearance
+    }
+
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+
+        // This can be called more than once, but the web view must be created only once.
+        guard !didStartLoading else { return }
+        didStartLoading = true
 
         // this gets the incoming information from the share sheet
         guard let item = extensionContext?.inputItems.first as? NSExtensionItem else {
@@ -42,6 +52,8 @@ class ActionViewController: UIViewController {
             return
         }
 
+        // Create the web view only after the container has its initial size.
+        // If created in viewDidLoad, the page first appears at about half size on iPad.
         Task {
             let searchText = await self.getSearchText(attachments: attachments)
 
