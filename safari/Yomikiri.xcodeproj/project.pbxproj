@@ -814,7 +814,7 @@
 				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Yomikiri Action/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Yomikiri Action";
+				INFOPLIST_KEY_CFBundleDisplayName = Yomikiri;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -846,7 +846,7 @@
 				DEVELOPMENT_TEAM = KA5T86QNBS;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Yomikiri Action/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Yomikiri Action";
+				INFOPLIST_KEY_CFBundleDisplayName = Yomikiri;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				LD_RUNPATH_SEARCH_PATHS = (
