@@ -10,7 +10,7 @@
 		69330AC72C770DA20036D053 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69330AC62C770DA20036D053 /* Utils.swift */; };
 		6946AA2D2BA1848000668ACB /* Dictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6946AA2C2BA1848000668ACB /* Dictionary.swift */; };
 		6946AA2F2BA1879100668ACB /* Error.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6946AA2E2BA1879100668ACB /* Error.swift */; };
-		6946AA322BA191B400668ACB /* files in Resources */ = {isa = PBXBuildFile; fileRef = 6946AA312BA191B400668ACB /* files */; };
+		6946AA322BA191B400668ACB /* dictionary-files in Resources */ = {isa = PBXBuildFile; fileRef = 6946AA312BA191B400668ACB /* dictionary-files */; };
 		697EFFB32BA2D2E00035360C /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697EFFB22BA2D2E00035360C /* Storage.swift */; };
 		699235BC2D7C84F700BFF427 /* yomikiri_backend_uniffiFFI.h in Headers */ = {isa = PBXBuildFile; fileRef = 699235BA2D7C84F700BFF427 /* yomikiri_backend_uniffiFFI.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		699235BD2D7C84F700BFF427 /* yomikiri_backend_uniffi.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699235B92D7C84F700BFF427 /* yomikiri_backend_uniffi.swift */; };
@@ -24,7 +24,7 @@
 		69330AC62C770DA20036D053 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
 		6946AA2C2BA1848000668ACB /* Dictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dictionary.swift; sourceTree = "<group>"; };
 		6946AA2E2BA1879100668ACB /* Error.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Error.swift; sourceTree = "<group>"; };
-		6946AA312BA191B400668ACB /* dictionary-files */ = {isa = PBXFileReference; lastKnownFileType = folder; name = dictionary-files; path = "../../generated/dictionary-files"; sourceTree = "<group>"; };
+		6946AA312BA191B400668ACB /* dictionary-files */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "dictionary-files"; path = "../../generated/dictionary-files"; sourceTree = "<group>"; };
 		697EFFB22BA2D2E00035360C /* Storage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>"; };
 		699235B92D7C84F700BFF427 /* yomikiri_backend_uniffi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = yomikiri_backend_uniffi.swift; sourceTree = "<group>"; };
 		699235BA2D7C84F700BFF427 /* yomikiri_backend_uniffiFFI.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = yomikiri_backend_uniffiFFI.h; sourceTree = "<group>"; };
@@ -52,7 +52,7 @@
 		699B7D5C2A519ADB00E506F2 = {
 			isa = PBXGroup;
 			children = (
-				6946AA312BA191B400668ACB /* files */,
+				6946AA312BA191B400668ACB /* dictionary-files */,
 				699B7D872A519C3400E506F2 /* scripts */,
 				699B7D7F2A519B9100E506F2 /* rust */,
 				699B7D682A519ADB00E506F2 /* YomikiriTokenizer */,
@@ -173,7 +173,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6946AA322BA191B400668ACB /* files in Resources */,
+				6946AA322BA191B400668ACB /* dictionary-files in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -380,7 +380,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/rust",
 				);
-				MARKETING_VERSION = 0.3.5;
+				MARKETING_VERSION = 0.3.6;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonchae.YomikiriTokenizer;
@@ -417,7 +417,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/rust",
 				);
-				MARKETING_VERSION = 0.3.5;
+				MARKETING_VERSION = 0.3.6;
 				MODULE_VERIFIER_SUPPORTED_LANGUAGES = "objective-c objective-c++";
 				MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = "gnu11 gnu++20";
 				PRODUCT_BUNDLE_IDENTIFIER = com.yoonchae.YomikiriTokenizer;
